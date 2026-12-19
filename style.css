@@ -181,3 +181,9 @@ div.out { margin-top: var(--space-xl); }
 .band + h2 { margin-top: var(--space-lg); }
 .port canvas { height: min(42svh, 40vw); }
 @media (max-width: 619px) { .port canvas { height: 64vw; object-position: 50% 40%; } .band { margin-top: var(--space-2xl); } .band canvas { aspect-ratio: 2 / 1; } }
+/* v15: short home with a contents list; Why BlueLab and Team are pages of their own */
+.toc { margin-top: var(--space-xl); border-top: 1px solid var(--color-rule); }
+.toc li { padding-block: var(--space-sm); border-bottom: 1px solid var(--color-rule); }
+.toc li + li { margin-top: 0; }
+.toc a { font-weight: 700; }
+.toc span { display: block; font-size: var(--text-sm); }
