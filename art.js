@@ -179,6 +179,70 @@ function town(){
   return s;
 }
 
+function port(){
+  const s=new Sc(),H=118;
+  const SK=s.ramp(['#16225f','#2f4a9a','#5f8fc8','#a9c4d8','#f2c79a','#ffe6b8'],14);
+  const CLD=s.ramp(['#2a3a80','#5a5a9a','#c8848a','#f7b890'],6);
+  const FAR=s.c('#4a66a8'),FAR2=s.c('#3a5296');
+  const BL=s.list(['#3a5296','#3a5296','#3a5296','#3a5296','#fff6c0','#c9cfe6']);s.cycle(BL,6,1.5);
+  const QT=s.c('#5a6496'),QF=s.c('#262d5c'),QF2=s.c('#1a2048');
+  const CRN=s.c('#b8433f'),CRD=s.c('#6a2038'),CRL=s.c('#e8705a');
+  const AV=s.list(['#6a2038','#6a2038','#ff5a4a','#ffb0a0','#ff5a4a','#6a2038']);s.cycle(AV,6,3);
+  const FLD=s.list(['#fff6c0','#ffe680','#fff6c0','#ffffff']);s.cycle(FLD,4,4);
+  const HULL=s.c('#121c46'),HULL2=s.c('#1c2a5e'),BOOT=s.c('#8f2f3a'),DECK=s.c('#39457a');
+  const SUP=s.c('#c9cfe6'),SUP2=s.c('#8f9ac6'),FUN=s.c('#e8873a'),FUN2=s.c('#b9622b');
+  const WN=s.list(['#ffd27a','#ffb84f','#ffe7a8','#f2a56b','#ffd27a','#5a5a80']);s.cycle(WN,6,.8);
+  const BOX=['#d9703a','#2f8f95','#b8433f','#e0b050','#3b5fa8','#c9cfe0','#7b5ea7','#4a8f5b'].map(h=>{const c=rgb(h);const a=s.pal.length;s.pal.push(c);s.pal.push(c.map(v=>Math.round(v*.68)));return a});
+  const SEA=s.ramp(['#f2c79a','#a9b4d0','#5f7fc0','#2a3f8a','#101a4a'],12);
+  const RF=s.list(['#3a56a0','#4a66b0','#8fa8d8','#4a66b0','#3a56a0','#2a3f8a','#f2d0a8','#3a56a0']);s.cycle(RF,8,4);
+  const RFW=s.list(['#e8b890','#f2c79a','#ffe6b8','#f2c79a','#e8b890','#c8a8b0','#ffffff','#e8b890']);s.cycle(RFW,8,4);
+  const RW=s.list(['#ffe680','#f2c79a','#c8848a','#f2c79a','#fff6c0','#c8848a','#ffe680','#5f7fc0']);s.cycle(RW,8,6);
+  const WK=s.list(['#ffffff','#c9d6f0','#8fa8d8','#c9d6f0','#ffffff','#8fa8d8']);s.cycle(WK,6,5);
+  const TUG=s.c('#e8873a'),TUG2=s.c('#b9622b'),TUGW=s.c('#f3f5fa'),DK=s.c('#0c1230'),GU=s.c('#1a2560'),BUOY=s.c('#c8453b');
+  const cranes=[70,132,194],floods=[64,96,126,158,188,220];
+  for(let y=0;y<180;y++)for(let x=0;x<320;x++){
+    if(y<H){s.dith(x,y,SK,14,Math.pow(y/H,1.15));
+      if(y>12&&y<96){const n=vn2(x/52,y/5,7)+.25*vn2(x/14,y/3,8);if(n>.8)s.dith(x,y,CLD,6,(y-12)/80+(n-.8)*.9)}}
+    else{const d=(y-H)/(180-H),cell=2+fl(d*9),cx=fl(x/cell);
+      const sh=x>44&&x<272&&y<H+26?.5*(1-(y-H)/26):0;
+      s.dith(x,y,SEA,12,Math.pow(d,.65)+sh);
+      if(hx(cx+y*11,y)<.2+d*.14)s.set(x,y,(d<.18&&!sh?RFW:RF)+((cx+y)&7));
+      for(const L of floods)if(Math.abs(x-L)<1.5+(y-H)*.09&&hx(cx+y*3,y+5)<.55)s.set(x,y,RW+((cx+y*3)&7));}
+  }
+  for(let x=0;x<320;x++){const top=fl(111-5*vn(x/38,41)-(x>250?4*vn(x/9,42):0));for(let y=top;y<H;y++)s.set(x,y,y===top?FAR:FAR2)}
+  for(const tx of[262,278,296,311]){s.line(tx,108,tx,88,FAR);[-.4,1.7,3.8].forEach(a=>s.line(tx,88,tx+Math.cos(a)*8,88+Math.sin(a)*8,FAR))}
+  s.rect(302,100,2,9,FAR);s.set(302,99,BL);s.set(303,99,BL+3);
+  for(let x=0;x<262;x++)for(let y=104;y<H;y++)s.set(x,y,y<106?QT:(x%14===0?QF2:QF));
+  for(let r=0;r<3;r++)for(let x=0;x<258;x+=11){if(hx(x,r+60)<.2+r*.22)continue;const b=BOX[fl(hx(x,r+70)*8)];s.rect(x,99-r*5,10,5,b);s.rect(x,103-r*5,10,1,b+1);for(let k=2;k<10;k+=2)s.rect(x+k,100-r*5,1,3,b+1)}
+  for(const cx of cranes){
+    for(const lx of[cx-7,cx+7]){s.rect(lx,40,2,64,CRN);s.rect(lx+1,40,1,64,CRD)}
+    s.rect(cx-7,58,16,2,CRN);s.rect(cx-7,84,16,2,CRD);s.line(cx-6,84,cx+7,60,CRD);
+    s.rect(cx-20,38,60,3,CRN);s.rect(cx-20,40,60,1,CRD);
+    s.line(cx,22,cx-18,38,CRL);s.line(cx,22,cx+38,38,CRL);s.rect(cx,22,1,16,CRN);
+    s.rect(cx-10,33,9,5,SUP);s.rect(cx-10,37,9,1,SUP2);
+    const tr=cx+12+fl(hx(cx,3)*20);s.rect(tr,41,5,2,DK);s.line(tr+2,43,tr+2,43+18+fl(hx(cx,4)*12),DK);
+    const hy=43+18+fl(hx(cx,4)*12),b=BOX[fl(hx(cx,5)*8)];s.rect(tr-3,hy,11,5,b);s.rect(tr-3,hy+4,11,1,b+1);
+    s.set(cx,21,AV+(cx&3));s.set(cx,20,AV+((cx+1)&3));
+  }
+  for(const L of floods){s.rect(L,92,1,12,DK);s.set(L,91,FLD+(L&3));s.set(L-1,91,FLD+((L+1)&3));s.set(L+1,91,FLD+((L+2)&3))}
+  for(let x=48;x<270;x++){const bow=x>250?(x-250)*.55:0,stern=x<54?(54-x)*.8:0;for(let y=fl(101+stern);y<H-fl(bow);y++)s.set(x,y,y>H-4?BOOT:(y<103?HULL2:HULL))}
+  s.rect(52,100,214,1,DECK);
+  s.rect(56,78,22,22,SUP);s.rect(72,78,6,22,SUP2);s.rect(54,84,26,1,SUP2);s.rect(54,92,26,1,SUP2);s.rect(60,72,12,6,SUP);s.rect(68,72,4,6,SUP2);
+  s.rect(62,62,7,10,FUN);s.rect(67,62,2,10,FUN2);s.rect(62,62,7,2,DK);
+  for(let wy=80;wy<98;wy+=4)for(let wx=58;wx<71;wx+=3)s.set(wx,wy,hx(wx,wy)<.7?WN+fl(hx(wx,wy+9)*6):SUP2);
+  s.rect(61,74,9,1,DK);
+  for(let c=0;c<14;c++){const x=84+c*12,n=1+fl(hx(c,90)*4);for(let r=0;r<n;r++){const b=BOX[fl(hx(c,r+91)*8)];s.rect(x,95-r*5,11,5,b);s.rect(x,99-r*5,11,1,b+1);for(let k=2;k<11;k+=2)s.rect(x+k,96-r*5,1,3,b+1)}}
+  s.line(262,100,262,90,DK);s.set(262,89,AV+2);
+  const tx=18,ty=146;
+  for(let k=0;k<26;k++){const yy=ty+3+fl(k/7);s.set(tx-2-k,yy+(k%3?0:1),WK+k%6);if(k%2)s.set(tx-3-k,yy-1,WK+(k+2)%6)}
+  for(let r=0;r<4;r++)for(let x=r;x<22-r;x++)s.set(tx+x,ty+r,r<2?TUG:TUG2);
+  s.rect(tx+6,ty-6,8,6,TUGW);s.rect(tx+12,ty-6,2,6,SUP2);s.set(tx+8,ty-4,WN);s.set(tx+10,ty-4,WN+2);s.rect(tx+9,ty-10,2,4,DK);s.rect(tx+21,ty,1,2,DK);
+  s.rect(292,150,3,5,BUOY);s.rect(293,146,1,4,DK);s.set(293,145,AV+2);
+  for(let k=0;k<5;k++)s.set(290+k+(k&1),156,WK+k);
+  for(const[gx,gy]of[[232,30],[246,24],[30,52],[284,60]])[[-2,0],[-1,-1],[0,0],[1,-1],[2,0]].forEach(([a,b])=>s.set(gx+a,gy+b,GU));
+  return s;
+}
+
 function home(narrow){
   const W=narrow?360:640,HT=narrow?420:360,s=new Sc(W,HT),OX=narrow?W/2-24:248,OY=narrow?HT/2-148:24,L=.5;
   const P=(x,y,z=0)=>[Math.round(OX+(x-y)*8),Math.round(OY+(x+y)*4-z*8)];
@@ -341,7 +405,7 @@ function home(narrow){
   return s;
 }
 
-const scenes={'art-case':reef,'art-links':night,'art-pilot':dawn,'art-workshop':town};
+const scenes={case:reef,links:night,pilot:dawn,workshop:town,harbour:port};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function run(cv,make){
   const box=cv.parentElement,pb=box.querySelector('.pause'),fb=box.querySelector('.fast');
@@ -358,5 +422,5 @@ function run(cv,make){
 }
 const pc=document.getElementById('port');
 if(pc){let nar=pc.parentElement.clientWidth<620;const rebuild=run(pc,()=>home(nar));new ResizeObserver(()=>{const n=pc.parentElement.clientWidth<620;if(n!==nar){nar=n;rebuild()}}).observe(pc.parentElement)}
-for(const id in scenes){const cv=document.getElementById(id);if(cv)run(cv,scenes[id])}
+document.querySelectorAll('canvas[data-art]').forEach(cv=>{const f=scenes[cv.dataset.art];if(!f)return;if(cv.hasAttribute('data-still')){const sc=f();cv.width=sc.w;cv.height=sc.h;mount(sc,cv)(2,0)}else run(cv,f)});
 })();

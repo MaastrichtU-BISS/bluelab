@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
 <title>Student pilot, BlueLab</title>
 <meta name="description" content="In November 2026, sixteen law students tested the first version of the BlueLab dashboard on a full compliance case.">
 <meta property="og:title" content="Student pilot, BlueLab">
@@ -12,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
 <canvas class="sea" aria-hidden="true"></canvas>
@@ -37,11 +38,13 @@
     <h1 id="intro-h">The student pilot</h1>
     <p>On 25 November 2026, sixteen law students, most of them in their first year, played compliance officers for a Dutch skincare company. The company wants to develop an ingredient from a marine sponge sampled twice on the same cruise: in Brazil’s waters, under the Nagoya Protocol, and on the high seas, under the BBNJ Agreement.</p>
     </section>
-    <figure class="art"><canvas id="art-pilot" width="320" height="180" role="img" aria-label="Pixel art: sunrise over the sea. An orange sailboat leaves a port whose cranes stand against the sky."></canvas><div class="hud"><button class="pause" type="button" aria-pressed="false">Pause</button></div></figure>
+    <figure class="art out"><canvas data-art="pilot" width="320" height="180" role="img" aria-label="Pixel art: sunrise over the sea. An orange sailboat leaves a port whose cranes stand against the sky."></canvas><div class="hud"><button class="pause" type="button" aria-pressed="false">Pause</button></div></figure>
     <figure><img src="images/pilot-1.jpg" alt="Law students working on laptops during the BlueLab student pilot." fetchpriority="high"></figure>
     <p>At every step, an AI tool proposed an answer and the students had to write down why they accepted or overrode it. We had told them that the AI made mistakes on purpose. Even so, many went along with its proposals, a tendency researchers call automation bias.</p>
     <p>We took from this that checking AI output is a skill students have to practise, and that is what the next version of BlueLab trains.</p>
-    <figure class="wide"><img src="images/pilot-2.jpg" alt="The BlueLab student pilot room, with students at laptops around the tables." loading="lazy"></figure>
+    <div class="shots pano out">
+      <figure><img src="images/pilot-2.jpg" alt="The BlueLab student pilot room, with students at laptops around the tables." loading="lazy"></figure>
+    </div>
     <p><a href="workshop.html">The practitioner workshop</a></p>
   </main>
 </div>
@@ -49,7 +52,7 @@
   <p>BlueLab, AI Due Diligence Lab for the Blue Economy. A Comenius Teaching Fellows project at Maastricht University, funded by <a href="https://www.nko.nl/">NKO</a>, September 2026 to October 2027.</p>
   <p><a href="https://www.nwo.nl/en/projects/zayxj84194">NWO project page</a> and <a href="https://github.com/MaastrichtU-BISS/bluelab">code on GitHub</a>.</p>
 </footer>
-<script src="sea.js?v=11" defer></script>
-<script src="art.js?v=11" defer></script>
+<script src="sea.js?v=12" defer></script>
+<script src="art.js?v=12" defer></script>
 </body>
 </html>
