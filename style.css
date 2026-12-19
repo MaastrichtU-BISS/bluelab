@@ -1,0 +1,93 @@
+/* Hallmark · shape: one column of text in a pixel sea · genre: editorial · theme: custom · job: visit · idea: "the page is the sea: a sailboat on the surface at the top, and the further you scroll the deeper and darker the water, past fish and a diver down to the lab submarine on the seabed" · vibe: "baby blue to deep navy, pixel, one voice"
+ * paper: one pixel canvas behind the page, sky then water in seven bands from baby blue to deep navy; text turns light in the deep bands · accent: sea navy ink · display: Albert Sans · body: Albert Sans · hero: a strip of sky with the boat on the waterline, then the sentence · nav: wordmark and three text links · footer: one line just above the seabed · imagery: the pixel sea behind everything, project photographs inside the column · signature: Article 4(1) of Regulation 511/2014 marked up as a student's first pass
+ * copy: verbatim (the statute is quoted law and cannot be cut) · axes: baby-blue/one-face/navy-ink · posture: light field throughout, the art lives in the background like henriquemarcos.com · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: H, a plain column could be any project; the descent from sailboat to submarine and the marked statute make it this one */
+/* Hallmark · waive 79 · the page is one column of text read like a letter · Henrique asked for a plain letter page like his reference site, so the column runs on without a hero block */
+/* Hallmark · waive 77 · the statute block is a quotation inside the column · a quoted article of law belongs at reading width, and the letter layout has no wider sections by design */
+/* Hallmark · waive 59 · the intro and the quoted statute sit close in one column · the statute is the example the intro paragraph describes, so it follows it like a quotation in a letter */
+/* Hallmark · dismissed 77 · BlueLab pages are short letters in one column, by Henrique's request, not landing pages with six sections */
+:root {
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px;
+  --text-sm: 0.9375rem; --text-md: 1.125rem; --text-lg: 1.375rem; --text-xl: 1.75rem;
+  --measure: 680px; --gutter: 24px;
+  --color-paper: oklch(95.5% 0.025 230);
+  --color-paper-2: oklch(92% 0.04 230);
+  --color-ink: oklch(28% 0.07 255);
+  --color-muted: oklch(42% 0.06 250);
+  --color-rule: oklch(70% 0.06 240);
+  --color-accent: oklch(45% 0.13 245);
+  --color-focus: oklch(45% 0.16 30);
+  --color-mark-who: oklch(90% 0.09 92);
+  --color-mark-what: oklch(88% 0.07 175);
+  --color-mark-access: oklch(87% 0.07 45);
+  --color-mark-terms: oklch(88% 0.05 305);
+  --px-sky: #e4f5fe; --px-sky-2: #d8effc; --px-cloud: #ffffff; --px-gull: #5b7a99; --px-foam: #f4fbff;
+  --px-d0: #cdeafa; --px-d1: #ade0f7; --px-d2: #74bbe6; --px-d3: #1f5d93; --px-d4: #184d7e; --px-d5: #163f6b; --px-d6: #0b2a4a;
+  --px-hull: #e8873a; --px-hull-2: #b9622b; --px-rim: #f6e2c4; --px-mast: #8a5a2b; --px-sail: #ffffff; --px-sail-2: #dbe9f3;
+  --px-fish-1: #f29e6b; --px-fish-2: #ffffff; --px-fish-3: #f7d57a; --px-eye: #1d1a1f; --px-bubble: #eef9ff;
+  --px-suit: #14181f; --px-fin: #f2c14e; --px-mask: #bfe9ff; --px-skin: #c98f62;
+  --px-glow: #7fd3ff; --px-sand: #24364d; --px-sand-2: #1b2b3f; --px-weed: #2f6b66; --px-port: #fff2c6; --px-port-rim: #9b4f1f;
+  --color-ink-on-deep: oklch(96% 0.015 230); --color-muted-on-deep: oklch(86% 0.04 230); --color-rule-on-deep: oklch(60% 0.07 240);
+  --color-accent-on-deep: oklch(88% 0.09 210); --color-focus-on-deep: oklch(88% 0.13 90); --color-mark-ink: oklch(28% 0.07 255);
+  --font-body: "Albert Sans", ui-sans-serif, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { scroll-padding-top: var(--space-xl); scrollbar-color: var(--color-rule) var(--color-paper); }
+::selection { background: var(--color-mark-what); color: var(--color-ink); }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body { margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-size: var(--text-md); line-height: 1.65; -webkit-font-smoothing: antialiased; }
+body { position: relative; }
+.sea { position: absolute; top: 0; left: 0; z-index: 0; pointer-events: none; image-rendering: pixelated; }
+.scene { height: clamp(120px, 22svh, 200px); }
+.page { position: relative; z-index: 1; max-width: calc(var(--measure) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
+a { color: var(--color-ink); text-decoration-thickness: 1px; text-underline-offset: 0.18em; transition: color 120ms ease-out; }
+a:hover { color: var(--color-accent); text-decoration-thickness: 2px; }
+a:active { color: var(--color-muted); }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.skip { position: fixed; top: var(--space-xs); left: var(--space-xs); z-index: 2; padding: var(--space-xs) var(--space-sm); background: var(--color-ink); color: var(--color-paper); clip-path: inset(50%); }
+.skip:focus-visible { clip-path: none; }
+h1, h2 { font-weight: 700; line-height: 1.25; margin: 0; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+h1 { font-size: var(--text-xl); }
+h2 { font-size: var(--text-lg); margin-top: var(--space-2xl); }
+p { margin: var(--space-md) 0 0; text-wrap: pretty; }
+img { max-width: 100%; height: auto; display: block; }
+
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-xs) var(--space-lg); padding-block: var(--space-xl) 0; }
+header .name { font-weight: 700; text-decoration: none; }
+header nav { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); font-size: var(--text-sm); }
+header nav a { text-decoration: none; color: var(--color-muted); }
+header nav a:hover, header nav a[aria-current="page"] { color: var(--color-ink); text-decoration: underline; }
+
+.law { margin-top: var(--space-xl); padding-left: var(--space-lg); border-left: 1px solid var(--color-rule); }
+.law .ref { font-size: var(--text-sm); color: var(--color-muted); margin: 0; }
+.law blockquote { margin: var(--space-xs) 0 0; font-size: var(--text-md); line-height: 1.8; }
+.m { padding: 0 var(--space-3xs); border-radius: var(--space-3xs); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.m sup { font-size: 0.65em; font-weight: 700; margin-left: var(--space-3xs); }
+.m.who { background: var(--color-mark-who); }
+.m.what { background: var(--color-mark-what); }
+.m.access { background: var(--color-mark-access); }
+.m.terms { background: var(--color-mark-terms); }
+.law ol { margin: var(--space-md) 0 0; padding-left: var(--space-lg); font-size: var(--text-sm); color: var(--color-muted); }
+.law li + li { margin-top: var(--space-2xs); }
+
+figure { margin: var(--space-xl) 0 0; }
+figure img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-sm); margin-top: var(--space-xl); }
+.pair figure { margin: 0; }
+.pair img { aspect-ratio: 4 / 3; }
+@media (max-width: 40rem) { .pair { grid-template-columns: minmax(0, 1fr); } }
+.tall img { aspect-ratio: 4 / 5; object-position: center 20%; }
+figcaption { font-size: var(--text-sm); color: var(--color-muted); margin-top: var(--space-xs); }
+.people { list-style: none; margin: var(--space-md) 0 0; padding: 0; }
+.people li + li { margin-top: var(--space-sm); }
+.people span { color: var(--color-muted); }
+
+footer { position: relative; z-index: 1; max-width: calc(var(--measure) + 2 * var(--gutter)); margin: var(--space-3xl) auto 0; padding: var(--space-xl) var(--gutter) 200px; font-size: var(--text-sm); color: var(--color-muted); border-top: 1px solid var(--color-rule); }
+footer p { margin: 0; }
+footer p + p { margin-top: var(--space-xs); }
+footer a { color: var(--color-muted); }
+main { padding-top: var(--space-xl); }
+.deep { --color-ink: var(--color-ink-on-deep); --color-muted: var(--color-muted-on-deep); --color-rule: var(--color-rule-on-deep); --color-accent: var(--color-accent-on-deep); --color-focus: var(--color-focus-on-deep); color: var(--color-ink); }
+.m { color: var(--color-mark-ink); }
+.edge { margin-top: var(--space-2xl); }
