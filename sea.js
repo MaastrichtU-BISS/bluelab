@@ -153,7 +153,7 @@
       if (k < 2 + (h % 3)) px(x, yW, P.foam);
       if (k === 1 && h > 3) px(x, yW - 1, P.foam);
     }
-    drawSailboat(t);
+    if (!scene.classList.contains("port")) drawSailboat(t);
 
     schools.forEach(function (s) {
       var span = Math.max(1, s.hi - s.lo), sw = swim(s, t, span);

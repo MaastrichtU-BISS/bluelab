@@ -29,7 +29,10 @@
       <a href="index.html#team">Team</a>
     </nav>
   </header>
-  <div class="scene" role="img" aria-label="Pixel art: a small sailboat on a light blue sea. Further down the page the water grows darker, with fish, a diver and an orange submarine near the seabed."></div>
+</div>
+<div class="scene port" role="img" aria-label="Pixel art of a busy container port seen at an angle: ships dock at the quay, red cranes lift containers onto trucks, a train passes behind the container yard, and the BlueLab building flies its flag.">
+  <canvas id="port" width="960" height="540" aria-hidden="true"></canvas>
+  <div class="hud"><button id="pause" type="button" aria-pressed="false">Pause</button><button id="fast" type="button" aria-pressed="false">2×</button></div>
 </div>
 <div class="page">
   <main id="main">
@@ -77,5 +80,6 @@
   <p><a href="https://www.nwo.nl/en/projects/zayxj84194">NWO project page</a> and <a href="https://github.com/MaastrichtU-BISS/bluelab">code on GitHub</a>.</p>
 </footer>
 <script src="sea.js" defer></script>
+<script src="port.js" defer></script>
 </body>
 </html>

@@ -92,3 +92,11 @@ main { padding-top: var(--space-xl); }
 .deep { --color-ink: var(--color-ink-on-deep); --color-muted: var(--color-muted-on-deep); --color-rule: var(--color-rule-on-deep); --color-accent: var(--color-accent-on-deep); --color-focus: var(--color-focus-on-deep); color: var(--color-ink); }
 .m { color: var(--color-mark-ink); }
 .edge { margin-top: var(--space-2xl); }
+.port { position: relative; z-index: 1; height: auto; margin-top: var(--space-lg); line-height: 0; background: var(--px-d0); }
+.port canvas { display: block; width: 100%; height: min(58svh, 56.25vw); object-fit: cover; object-position: 50% 45%; image-rendering: pixelated; }
+.hud { position: absolute; right: var(--space-sm); top: var(--space-sm); display: flex; gap: var(--space-xs); line-height: 1; }
+.hud button { font: 700 var(--text-sm) var(--font-body); min-height: 44px; min-width: 44px; padding: 0 var(--space-sm); border: 2px solid var(--color-ink); background: var(--color-paper); color: var(--color-ink); border-radius: 0; cursor: pointer; }
+.hud button[aria-pressed="true"] { background: var(--color-mark-who); }
+.hud button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+@media (max-width: 619px) { .port canvas { height: auto; } }
+.hud button:disabled { opacity: .5; cursor: default; }
