@@ -80,7 +80,9 @@ function buildBg(){
   }
   for(let i=0;i<170;i++){const x=-50+rnd()*130,y=-58+rnd()*32;add(x+y,()=>tree(x,y))}
   for(let x=33.5;x<47;x+=1.6)add(x+11.5,()=>tree(x,11.5-.9));
+  add(30+(-12)+.5,()=>{box(29.6,-12.4,L,1,1,.4,'#b8b0a2');for(let k=0;k<6;k++)box(29.8,-12.2,L+.4+k*.6,.6,.6,.6,k%2?'#ffffff':'#c8453b')});
   it.sort((a,b)=>a[0]-b[0]).forEach(a=>a[1]());
+  flat('#9aa3ad',-60,-12.4,92,1.3);for(let x=-60;x<32;x+=2.5)flat('#f4f8fb',x,-11.8,1.1,.06);
   for(let x=-60;x<110;x+=3)box(x,17.8,L,.2,.2,.18,'#4a4f55');
   for(let x=-58;x<110;x+=7.5){box(x,15.3,L,.12,.12,2.6,'#8a929a');box(x-.1,15.2,L+2.6,.45,.3,.12,'#5d656d');const[a,b]=P(x+.1,15.35,L+2.55);g.fillStyle='rgba(255,240,170,.9)';g.fillRect(a-1,b,3,1)}
   [['#c8453b',37],['#3b6fb6',38.6],['#e9eef2',40.2],['#4a9d5b',41.8]].forEach(([c,x])=>{box(x,9,L,1,1.2,.3,c);box(x+.15,9.15,L+.3,.7,.9,.22,S(c,.9));poly('#bfe6fa',P(x+.15,10.05,L+.52),P(x+.85,10.05,L+.52),P(x+.85,10.05,L+.34),P(x+.15,10.05,L+.34))});
@@ -95,12 +97,21 @@ function cargo(){return Array.from({length:6},()=>[0,1].map(()=>Array.from({leng
 const ships=[{b:0,x:4,y:20.4,st:'work',hull:HULLS[0],cargo:cargo(),t:0,v:0},{b:1,x:-26,y:26.5,st:'in',hull:HULLS[1],cargo:cargo(),t:0,v:2}];
 const cranes=[0,1].flatMap(b=>[0,1].map(k=>{const px=berths[b]+2.35+k*6.15;return{b,k,x:px,px,ty:16.7,hz:HZ,ph:'idle',load:null}}));
 let apron=[],road=[],roadT=0,train=null,trainT=3;
-const rtgs=[{x:-6,y0:1.25,tx:10,w:0},{x:22,y0:4.55,tx:4,w:0},{x:6,y0:7.85,tx:26,w:0}];
-const workers=Array.from({length:9},(_,i)=>({x:-20+i*9,y:15.35+(i%3)*.08,v:(i%2?1:-1)*(.25+.1*(i%3)),c:i%3?'#f28c28':'#f2e04e'}));
-const tugs=[{x:-4,y:37,tx:10,ty:39},{x:14,y:41,tx:-8,ty:35}];
-const sail={x:40,y:44};
-const gulls=Array.from({length:6},(_,i)=>({x:i*9-10,y:14+i*3,z:6+i%3,p:i}));
+const rtgs=[{x:-6,y0:1.25,tx:10,w:0},{x:22,y0:4.55,tx:4,w:0},{x:6,y0:7.85,tx:26,w:0},{x:28,y0:1.25,tx:16,w:1},{x:-12,y0:7.85,tx:0,w:1}];
+const workers=Array.from({length:16},(_,i)=>({x:-20+i*4.5,y:15.35+(i%3)*.08,v:(i%2?1:-1)*(.25+.1*(i%3)),c:i%3?'#f28c28':'#f2e04e'}));
+const tugs=[{x:-4,y:37.6,tx:2,ty:37.6},{x:-18,y:37.6,tx:-24,ty:37.6}];
+const sail={x:40,y:47.5};
+const gulls=Array.from({length:11},(_,i)=>({x:i*9-10,y:14+i*3,z:6+i%3,p:i}));
 const laneOf=b=>b?15.72:16.66;
+const turbines=[[11,38.8],[15.5,41.6],[20,44.4],[7,41.6],[11.5,44.4],[3,44.4]].map(([x,y],i)=>({x,y,a:i*1.3,v:1.1+i*.12}));
+const buoys=[[-14,33.1,1],[2,33.1,0],[18,33.1,1],[-6,24.2,0],[34,33.1,0]];
+const strad=[{x:-10,v:1.6,c:R(PAL),h:true},{x:20,v:-1.3,c:null,h:false}];
+const cars=Array.from({length:7},(_,i)=>({x:-50+i*13,v:(i%2?-1:1)*(2.4+i%3*.4),c:R(CABS)}));
+const fisher={x:-20,y:36.1,d:1};
+const ferry={x:70};const rv={a:0};const fish=Array.from({length:18},(_,i)=>({x:14+i%6*2.2,y:33.5+Math.floor(i/6)*1.1,p:i}));
+const heli={a:0};
+let clouds=[{x:60,y:130,s:1},{x:420,y:250,s:1.3},{x:760,y:110,s:.9},{x:240,y:380,s:1.1}];
+let pod=null,podT=4,whale=null,whaleT=9,smoke=[];
 const remain=(s,k)=>{let n=0;for(let i=k*3;i<k*3+3;i++)for(const r of s.cargo[i])n+=r.length;return n};
 
 function upShip(s,dt){
@@ -159,15 +170,26 @@ function update(dt){
     t.x=Math.max(t.x,Math.min(t.x+4*dt,lim));
   }
   apron=apron.filter(t=>t.x<86);
-  if((roadT-=dt)<=0){roadT=1+Math.random()*2.5;const dir=Math.random()<.5?1:-1;road.push({x:dir>0?-34:80,y:dir>0?13.95:12.95,dir,load:Math.random()<.65?R(PAL):null,cab:R(CABS)})}
+  if((roadT-=dt)<=0){roadT=.6+Math.random()*1.4;const dir=Math.random()<.5?1:-1;road.push({x:dir>0?-34:80,y:dir>0?13.95:12.95,dir,load:Math.random()<.65?R(PAL):null,cab:R(CABS)})}
   road.forEach(t=>t.x+=t.dir*3.4*dt);road=road.filter(t=>t.x>-40&&t.x<88);
   if(!train){if((trainT-=dt)<=0)train={x:-60,cars:Array.from({length:10},(_,i)=>i?(Math.random()<.85?R(PAL):null):0)}}
-  else{train.x+=4.5*dt;if(train.x>110){train=null;trainT=16+Math.random()*12}}
-  for(const u of tugs){const dx=u.tx-u.x,dy=u.ty-u.y,d=Math.hypot(dx,dy);if(d<.2){u.tx=-22+Math.random()*40;u.ty=34+Math.random()*8}else{u.x+=dx/d*1.3*dt;u.y+=dy/d*1.3*dt}u.mv=d>=.2}
+  else{train.x+=4.5*dt;if(train.x>110){train=null;trainT=8+Math.random()*6}}
+  for(const u of tugs){const dx=u.tx-u.x,dy=u.ty-u.y,d=Math.hypot(dx,dy);if(d<.2){u.tx=-26+Math.random()*29;u.ty=37.4+Math.random()*.6}else{u.x+=dx/d*1.3*dt;u.y+=dy/d*1.3*dt}u.mv=d>=.2}
   for(const r of rtgs){const d=r.tx-r.x;if(Math.abs(d)<.05){if((r.w+=dt)>2.5){r.w=0;r.tx=-12+Math.random()*44}}else r.x+=Math.sign(d)*Math.min(Math.abs(d),1.2*dt)}
   for(const w of workers){w.x+=w.v*dt;if(w.x>48||w.x<-30)w.v*=-1}
   sail.x-=.7*dt;if(sail.x<-36)sail.x=84;
   for(const q of gulls){q.x+=1.1*dt;if(q.x>60)q.x=-30}
+  for(const t of turbines)t.a+=t.v*dt;
+  for(const c of strad){c.x+=c.v*dt;if(c.x>36||c.x<-18){c.v*=-1;c.c=c.c?null:R(PAL)}}
+  for(const c of cars){c.x+=c.v*dt;if(c.x>34)c.x=-58;if(c.x<-58)c.x=34}
+  fisher.x+=fisher.d*.45*dt;if(fisher.x>22)fisher.d=-1;if(fisher.x<-26)fisher.d=1;
+  ferry.x-=1.5*dt;if(ferry.x<-30)ferry.x=80;rv.a+=dt;
+  heli.a+=.22*dt;
+  for(const c of clouds){c.x+=9*dt;if(c.x>W+80){c.x=-80;c.y=90+Math.random()*Math.max(200,H-260)}}
+  if(!pod){if((podT-=dt)<=0)pod={x:-6+Math.random()*14,y:36.4+Math.random()*.6,t:0}}else if((pod.t+=dt)>3.2){pod=null;podT=5+Math.random()*6}
+  if(!whale){if((whaleT-=dt)<=0)whale={x:10+Math.random()*6,y:37+Math.random()*.4,t:0}}else if((whale.t+=dt)>5){whale=null;whaleT=10+Math.random()*10}
+  if(Math.random()<dt*3)smoke.push({x:30.1,y:-11.9,z:L+4,t:0});
+  for(const p of smoke){p.t+=dt;p.x+=.5*dt;p.z+=.9*dt}smoke=smoke.filter(p=>p.t<4);
 }
 
 function drawTruck(t){
@@ -186,6 +208,7 @@ function wake(x,y,len){g.fillStyle='rgba(255,255,255,.85)';for(let k=0;k<len;k++
 function drawShip(s){
   const{x,y}=s,Lh=15,tip=[x+Lh+1.8,y+1.5];
   if(s.v>.3)wake(x,y+1.5,9);
+  if(s.st==='work'){for(const[sx,qx]of[[x+.6,x-1.6],[x+14.5,x+16.8]])seg('#4a4f55',P(sx,y+.1,.9),P(qx,17.9,L+.18))}
   box(x,y,0,Lh,3,.9,s.hull);
   poly(S(s.hull,.62),P(x+Lh,y,.9),P(tip[0],tip[1],.9),P(tip[0],tip[1],0),P(x+Lh,y,0));
   poly(S(s.hull,.8),P(x+Lh,y+3,.9),P(tip[0],tip[1],.9),P(tip[0],tip[1],0),P(x+Lh,y+3,0));
@@ -254,22 +277,93 @@ function drawFlag(){
   const[a,b]=P(42.6,8.6,L+5.4);
   for(let i=1;i<14;i++){const o=Math.round(Math.sin(T*6-i*.7)*(i/6));g.fillStyle='#5bb8f0';g.fillRect(a+i,b+o,1,7);g.fillStyle='#ffffff';g.fillRect(a+i,b+o+3,1,1)}
 }
+function drawTurbine(t){
+  const[a,b]=P(t.x,t.y,0);ell('rgba(255,255,255,.7)',a,b,6,2);
+  box(t.x-.25,t.y-.25,0,.5,.5,.35,'#f2c14e');
+  g.fillStyle='#e4e9ee';g.fillRect(a-2,b-80,4,78);g.fillStyle='#ffffff';g.fillRect(a-2,b-80,2,78);
+  g.fillStyle='#cfd6dc';g.fillRect(a-3,b-84,7,5);
+  for(let k=0;k<3;k++){const an=t.a+k*2.094;const ex=a+Math.cos(an)*30,ey=b-82+Math.sin(an)*30;g.strokeStyle='#ffffff';g.lineWidth=2;g.beginPath();g.moveTo(a,b-82);g.lineTo(ex,ey);g.stroke();g.lineWidth=1;g.strokeStyle='#c8453b';g.beginPath();g.moveTo(a+(ex-a)*.85,b-82+(ey-b+82)*.85);g.lineTo(ex,ey);g.stroke()}
+  g.fillStyle='#9aa6b0';g.fillRect(a-1,b-83,2,2);
+}
+function drawBuoy(u){const[a,b]=P(u[0],u[1],0),bob=Math.round(Math.sin(T*2+u[0])*1),c=u[2]?'#c8453b':'#3f9c5a';
+  ell('rgba(255,255,255,.8)',a,b+1,4,1.5);g.fillStyle=c;g.fillRect(a-2,b-7+bob,4,7);g.fillStyle=S(c,.7);g.fillRect(a,b-7+bob,2,7);g.fillStyle='#2b2f33';g.fillRect(a-1,b-10+bob,2,3);
+  if(Math.sin(T*3+u[0])>.6){g.fillStyle=u[2]?'#ff8a7a':'#9dffb0';g.fillRect(a-1,b-12+bob,2,2)}}
+function drawStrad(c){
+  const y=10.35,O='#2f9c95',hh=1.7;
+  for(const dx of[0,1.9])for(const dy of[0,.75]){box(c.x+dx,y+dy,L,.15,.15,hh,O);box(c.x+dx-.05,y+dy-.05,L,.25,.25,.15,'#2b2f33')}
+  box(c.x,y,L+hh,2.05,.9,.2,O);box(c.x+1.5,y+.1,L+hh+.2,.5,.7,.4,'#f6f7f8');
+  if(c.c)cbox(c.x+.05,y+.05,L+.7,1.95,.8,.55,c.c);
+  if(Math.sin(T*8)>0){const[a,b]=P(c.x+1,y+.45,L+hh+.6);g.fillStyle='#f2a33c';g.fillRect(a,b,2,2)}
+}
+function drawCar(c){box(c.x,-11.95+(c.v>0?.35:-.1),L,.9,.45,.28,c.c);box(c.x+.2,-11.9+(c.v>0?.35:-.1),L+.28,.5,.35,.18,'#cfe3ef')}
+function drawFisher(){
+  const{x,y,d}=fisher,bx=d>0?x:x+2.2,tail=d>0?x:x+2.2;
+  for(let k=1;k<6;k++){const[a,b]=P(tail-d*(1+k*.9),y+.4+Math.sin(T*2+k)*.15,0);g.fillStyle='rgba(240,200,120,.9)';g.fillRect(a,b,2,1)}
+  for(let k=0;k<4;k++){const[a,b]=P(tail-d*(k*.9+o9()),y+.4+(k%2?.12:-.12),0);g.fillStyle='rgba(255,255,255,.8)';g.fillRect(a,b,3,1)}
+  box(x,y,0,2.2,.8,.4,'#3f9c5a');box(d>0?x+1.3:x+.3,y+.15,.4,.6,.5,.5,'#ffffff');
+  const mx=d>0?x+.4:x+1.8;seg('#6b5a46',P(mx,y+.4,.4),P(mx,y+.4,2.4));seg('#6b5a46',P(mx,y+.4,2.2),P(mx-d*1.3,y+.4,.6));
+  for(let k=0;k<3;k++){const[a,b]=P(tail-d*.5+Math.sin(T+k*2)*1.5,y+Math.cos(T*.8+k)*.6,3+k*.4),f=Math.sin(T*9+k)>0;g.fillStyle='#ffffff';g.fillRect(a-3,b-(f?1:0),3,1);g.fillRect(a+1,b-(f?1:0),3,1)}
+}
+const o9=()=>(T*3)%1*.9;
+function drawPod(){const p=pod;for(let k=0;k<3;k++){const u=(p.t-k*.35)/1.6;if(u<0||u>1)continue;const x=p.x+k*.8+u*3,y=p.y+k*.5,z=Math.sin(Math.PI*u)*1.1,[a,b]=P(x,y,z);
+  g.fillStyle='#5d7f99';g.fillRect(a-3,b-1,7,2);g.fillStyle='#8fb0c6';g.fillRect(a-3,b,7,1);g.fillStyle='#5d7f99';g.fillRect(a+(u<.5?3:-4),b-(u<.5?2:0),2,1);g.fillRect(a,b-2,2,1);
+  if(u<.12||u>.88){const[c,d]=P(x,y,0);ell('rgba(255,255,255,.9)',c,d,4,1.5)}}}
+function drawWhale(){const w=whale,u=w.t/5,up=Math.min(1,Math.sin(Math.PI*u)*2),[a,b]=P(w.x,w.y,0);
+  ell('rgba(255,255,255,.75)',a,b+1,16*up+2,4*up+1);ell('#35577a',a,b,13*up,4*up);ell('#4c739a',a-2,b-1,8*up,2*up);
+  if(u>.2&&u<.7){const s=(u-.2)/.5;for(let k=0;k<4;k++)ell(`rgba(255,255,255,${(.85*(1-s)).toFixed(2)})`,a+4+(k-1.5)*3*s,b-6-s*18-k*2,2+s*3,2+s*2)}
+  if(u>.65&&u<.95){const s=(u-.65)/.3;g.fillStyle='#35577a';g.fillRect(a-12,b-2-s*6,3,4+s*6);g.fillRect(a-16,b-4-s*8,11,3)}}
+function drawHeli(){const cx=14+Math.cos(heli.a)*14,cy=6+Math.sin(heli.a)*8,z=5.5+Math.sin(heli.a*3)*.5,[a,b]=P(cx,cy,z),[c,d]=P(cx,cy,L);
+  ell('rgba(30,50,70,.16)',c,d,12,4);const f=Math.cos(heli.a)>0?-1:1;
+  g.fillStyle='#c8453b';g.fillRect(a-7,b-4,14,8);g.fillStyle=S('#c8453b',.7);g.fillRect(a-7,b+2,14,2);g.fillStyle='#bfe6fa';g.fillRect(f>0?a+2:a-6,b-3,4,4);
+  g.fillStyle='#c8453b';g.fillRect(f>0?a-18:a+7,b-2,11,2);g.fillRect(f>0?a-19:a+16,b-6,3,5);
+  g.fillStyle='#2b2f33';g.fillRect(a-7,b+5,14,1);g.fillRect(a-5,b+4,1,1);g.fillRect(a+4,b+4,1,1);g.fillRect(a-1,b-6,2,2);
+  const r=Math.floor(T*24)%2;g.fillStyle='rgba(40,40,40,.75)';r?g.fillRect(a-18,b-7,36,1):g.fillRect(a-9,b-8,18,1);
+  if(Math.sin(T*5)>.5){g.fillStyle='#ff5a4a';g.fillRect(a-1,b+6,2,1)}}
+function drawFerry(){const x=ferry.x,y=33.6;wake(x+13,y+.6,-0);
+  for(let k=0;k<7;k++){const[a,b]=P(x+12.5+k*.9,y+.6+(k%2?.15:-.15),0);g.fillStyle='rgba(255,255,255,.85)';g.fillRect(a,b,3,1)}
+  box(x,y,0,12,2,.8,'#f6f8fa');poly('#2f6fb6',P(x,y+2,.45),P(x+12,y+2,.45),P(x+12,y+2,.25),P(x,y+2,.25));
+  box(x+1,y+.2,.8,9.5,1.6,.6,'#ffffff');box(x+2,y+.3,1.4,7,1.4,.5,'#ffffff');
+  for(let i=0;i<14;i++){const wx=x+1.3+i*.65;poly('#2b4a6a',P(wx,y+1.8,1.3),P(wx+.4,y+1.8,1.3),P(wx+.4,y+1.8,1.05),P(wx,y+1.8,1.05))}
+  for(let i=0;i<9;i++){const wx=x+2.3+i*.7;poly('#2b4a6a',P(wx,y+1.7,1.8),P(wx+.4,y+1.7,1.8),P(wx+.4,y+1.7,1.6),P(wx,y+1.7,1.6))}
+  box(x+7.5,y+.7,1.9,.7,.6,.7,'#2f6fb6');box(x+7.5,y+.7,2.4,.7,.6,.2,'#2b2f33');
+  for(let i=0;i<6;i++){const[a,b]=P(x+2.5+i*1.1,y+.6,1.9);g.fillStyle=['#f2c14e','#c8453b','#3b6fb6','#ffffff'][i%4];g.fillRect(a,b-2+(Math.floor(T*3+i)%2),1,2)}}
+function drawRV(){const x=44,y=18.6;
+  box(x,y,0,5.5,1.6,.55,'#e8833a');poly('#ffffff',P(x,y+1.6,.4),P(x+5.5,y+1.6,.4),P(x+5.5,y+1.6,.32),P(x,y+1.6,.32));
+  box(x+3.6,y+.2,.55,1.5,1.2,.8,'#ffffff');poly('#2b4a6a',P(x+3.7,y+1.4,1.2),P(x+5,y+1.4,1.2),P(x+5,y+1.4,1),P(x+3.7,y+1.4,1));
+  seg('#59636c',P(x+4.3,y+.8,1.35),P(x+4.3,y+.8,2.6));
+  const sw=Math.sin(rv.a*.5)*.5;seg('#3d4247',P(x+.3,y+.2,.55),P(x+.1+sw,y+.8,2.1));seg('#3d4247',P(x+.3,y+1.4,.55),P(x+.1+sw,y+.8,2.1));
+  const dp=(Math.sin(rv.a*.35)+1)/2;seg('#2b2f33',P(x+.1+sw,y+.8,2.1),P(x-.6,y+.8,.2-dp*.2));
+  const[a,b]=P(x-.6,y+.8,0);ell('rgba(255,255,255,.8)',a,b,4,1.5);
+  seg('#4a4f55',P(x+.3,y+.1,.55),P(x-.6,17.9,L+.18));seg('#4a4f55',P(x+5.2,y+.1,.55),P(x+6.2,17.9,L+.18));
+  if(dp<.35){const[c,d]=P(x+2.5,y+2.9,0);ell('rgba(255,255,255,.75)',c,d+1,9,3);g.fillStyle='#e8833a';g.fillRect(c-7,d-4,14,5);g.fillStyle=S('#e8833a',.7);g.fillRect(c-7,d,14,1);g.fillStyle='#e8833a';g.fillRect(c-2,d-7,5,3);g.fillStyle='#bfe6fa';g.fillRect(c+3,d-3,2,2);g.fillStyle='#3d4247';g.fillRect(c+1,d-10,1,3)}}
+function drawFish(){for(const f of fish){const x=f.x+Math.sin(T*.7+f.p)*1.2,y=f.y+Math.cos(T*.5+f.p*.7)*.4,[a,b]=P(x,y,0);g.fillStyle='rgba(40,110,160,.35)';g.fillRect(a,b,3,1);g.fillRect(a+(Math.sin(T*.7+f.p)>0?-1:3),b-1,1,1)}}
+function drawClouds(){for(const c of clouds){ell('rgba(40,70,100,.07)',c.x+40,c.y+70,34*c.s,13*c.s);
+  const a=c.x,b=c.y;for(const[dx,dy,r]of[[0,0,18],[17,4,14],[-16,5,13],[6,-9,13],[-5,7,15],[28,8,9],[-26,9,8]]){ell('rgba(255,255,255,.62)',a+dx*c.s,b+dy*c.s,r*c.s,r*.62*c.s)}
+  for(const[dx,dy,r]of[[0,-2,8],[12,1,6],[-10,2,6]])ell('rgba(255,255,255,.5)',a+dx*c.s,b+dy*c.s,r*c.s,r*.55*c.s)}}
+function drawFoam(){g.fillStyle='rgba(255,255,255,.75)';for(let x=-50;x<90;x+=1.3){const o=Math.sin(T*2+x*1.7);if(o>.3){const[a,b]=P(x+o*.3,18.25,0);g.fillRect(a,b,3,1)}}}
 function draw(){
   g.drawImage(bgc,0,0);
   g.fillStyle='#ffffff';
   for(const s of spk)if(Math.sin(T*1.7+s.p)>.82){const[a,b]=P(s.x,s.y,0);g.fillRect(a,b,4,1)}
+  drawFoam();
+  drawFish();
   drawFlag();
+  cars.forEach(drawCar);
+  for(const p of smoke){const[a,b]=P(p.x,p.y,p.z),r=2+p.t*2.2;ell(`rgba(235,238,242,${(.8*(1-p.t/4)).toFixed(2)})`,a,b,r,r*.8)}
   rtgs.forEach(drawRTG);
+  strad.forEach(drawStrad);
   if(train)drawTrain();
   for(const y of[12.95,13.95])road.filter(t=>t.y===y).sort((a,b)=>a.x-b.x).forEach(drawTruck);
   cranes.forEach(c=>craneLegs(c,15.42));
   workers.forEach(drawWorker);
   for(const y of[15.72,16.66])apron.filter(t=>t.y===y).sort((a,b)=>a.x-b.x).forEach(drawTruck);
   cranes.forEach(c=>craneLegs(c,17.68));
-  const wet=[...ships.filter(s=>s.st!=='wait').map(s=>[s.x+8+s.y+1.5,()=>drawShip(s)]),...tugs.map(u=>[u.x+u.y,()=>drawTug(u)]),[sail.x+sail.y,drawSail],[30.8+38.8,drawIsle]];
+  const wet=[...ships.filter(s=>s.st!=='wait').map(s=>[s.y+3,()=>drawShip(s)]),...tugs.map(u=>[u.y+.9,()=>drawTug(u)]),[sail.y+.7,drawSail],[38.85,drawIsle],...turbines.map(t=>[t.y,()=>drawTurbine(t)]),...buoys.map(u=>[u[1],()=>drawBuoy(u)]),[fisher.y+.8,drawFisher],[33.6+2,drawFerry],[18.6+1.6,drawRV],...(pod?[[pod.y+1,drawPod]]:[]),...(whale?[[whale.y,drawWhale]]:[])];
   wet.sort((a,b)=>a[0]-b[0]).forEach(w=>w[1]());
   cranes.forEach(craneTop);
   gulls.forEach(drawGull);
+  drawHeli();
+  drawClouds();
 }
 function size(){
   const narrow=cv.parentElement.clientWidth<620;
