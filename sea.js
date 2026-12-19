@@ -7,11 +7,14 @@
   if (!canvas || !scene || !canvas.getContext) return;
   var ctx = canvas.getContext("2d");
   var css = getComputedStyle(document.documentElement);
+  // fallback palette: if the stylesheet has not applied yet the custom properties read empty,
+  // and an empty fillStyle leaves the canvas painting black
+  var DEF = {"sky": "#e4f5fe", "sky-2": "#d8effc", "cloud": "#ffffff", "gull": "#5b7a99", "foam": "#f4fbff", "d0": "#cdeafa", "d1": "#ade0f7", "d2": "#74bbe6", "d3": "#1f5d93", "d4": "#184d7e", "d5": "#163f6b", "d6": "#0b2a4a", "hull": "#e8873a", "hull-2": "#b9622b", "rim": "#f6e2c4", "mast": "#8a5a2b", "sail": "#ffffff", "sail-2": "#dbe9f3", "fish-1": "#f29e6b", "fish-2": "#ffffff", "fish-3": "#f7d57a", "eye": "#1d1a1f", "bubble": "#eef9ff", "suit": "#14181f", "fin": "#f2c14e", "mask": "#bfe9ff", "skin": "#c98f62", "glow": "#7fd3ff", "sand": "#24364d", "sand-2": "#1b2b3f", "weed": "#2f6b66", "port": "#fff2c6", "port-rim": "#9b4f1f"};
   var P = {};
   ["sky", "sky-2", "cloud", "gull", "foam", "d0", "d1", "d2", "d3", "d4", "d5", "d6",
    "hull", "hull-2", "rim", "mast", "sail", "sail-2", "fish-1", "fish-2", "fish-3", "eye", "bubble",
    "suit", "fin", "mask", "skin", "glow", "sand", "sand-2", "weed", "port", "port-rim"].forEach(function (k) {
-    P[k] = css.getPropertyValue("--px-" + k).trim();
+    P[k] = css.getPropertyValue("--px-" + k).trim() || DEF[k];
   });
   var BANDS = ["d0", "d1", "d2", "d3", "d4", "d5", "d6"], DEEP_FROM = 3;
   var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
