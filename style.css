@@ -29,6 +29,7 @@
   --px-glow: #7fd3ff; --px-sand: #24364d; --px-sand-2: #1b2b3f; --px-weed: #2f6b66; --px-port: #fff2c6; --px-port-rim: #9b4f1f;
   --color-ink-on-deep: oklch(96% 0.015 230); --color-muted-on-deep: oklch(86% 0.04 230); --color-rule-on-deep: oklch(60% 0.07 240);
   --color-accent-on-deep: oklch(88% 0.09 210); --color-focus-on-deep: oklch(88% 0.13 90); --color-mark-ink: oklch(28% 0.07 255);
+  --color-oblig: oklch(88% 0.06 25); --color-oblig-edge: oklch(52% 0.14 25); --color-perm: oklch(89% 0.05 240); --color-perm-edge: oklch(45% 0.12 250);
   --font-body: "Albert Sans", ui-sans-serif, sans-serif;
 }
 *, *::before, *::after { box-sizing: border-box; }
@@ -100,3 +101,29 @@ main { padding-top: var(--space-xl); }
 .hud button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 @media (max-width: 619px) { .port canvas { height: auto; } }
 .hud button:disabled { opacity: .5; cursor: default; }
+h3 { font-size: var(--text-md); font-weight: 700; line-height: 1.3; margin: var(--space-xl) 0 0; text-wrap: balance; }
+.fig svg { display: block; width: 100%; max-width: 520px; height: auto; margin-inline: auto; color: var(--color-ink); font-family: var(--font-body); overflow: visible; }
+.fig figcaption { margin-top: var(--space-sm); font-size: var(--text-sm); color: var(--color-muted); }
+.fig .nd { fill: none; stroke: currentColor; stroke-width: 1.25; }
+.fig .con { stroke-dasharray: 5 3; }
+.fig .obl, .fig .pro { fill: var(--color-oblig); stroke: var(--color-oblig-edge); }
+.fig .per { fill: var(--color-perm); stroke: var(--color-perm-edge); }
+.fig .off { stroke-dasharray: 2 3; opacity: .6; }
+.fig .k-obl text, .fig .k-pro text, .fig .k-per text { fill: var(--color-mark-ink); }
+.fig text { fill: currentColor; font-size: 13px; }
+.fig .nb { font-size: 14px; font-weight: 700; }
+.fig .nt { font-size: 13px; }
+.fig .ty { font-size: 12px; font-style: italic; }
+.fig .el { font-size: 12.5px; font-style: italic; fill: var(--color-muted); }
+.fig .ex { font-size: 12.5px; font-weight: 700; }
+.fig .ed, .fig .tr { stroke: currentColor; stroke-width: 1.25; }
+.fig .dash { stroke-dasharray: 5 4; }
+.pages a { font-weight: 700; }
+.pages span { display: block; }
+@media (max-width: 619px) {
+  .fig { margin-inline: calc(-1 * var(--gutter)); }
+  .fig .scroll { overflow-x: auto; padding-inline: var(--gutter); }
+  .fig svg { min-width: 440px; }
+  .fig figcaption { padding-inline: var(--gutter); }
+}
+.fig .ah { fill: currentColor; }
