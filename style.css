@@ -187,3 +187,6 @@ div.out { margin-top: var(--space-xl); }
 .toc li + li { margin-top: 0; }
 .toc a { font-weight: 700; }
 .toc span { display: block; font-size: var(--text-sm); }
+/* v16: inner pages open with their scene as a full-width cover, like the home; the sailboat strip is gone */
+.port.top canvas { height: min(46svh, 56.25vw); object-position: 50% var(--at, 50%); }
+@media (max-width: 619px) { .port.top canvas { height: auto; } }

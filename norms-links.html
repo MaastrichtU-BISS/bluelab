@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=15">
+<link rel="stylesheet" href="style.css?v=16">
 </head>
 <body>
 <canvas class="sea" aria-hidden="true"></canvas>
@@ -30,7 +30,10 @@
       <a href="team.html">Team</a>
     </nav>
   </header>
-  <div class="scene" role="img" aria-label="Pixel art: a small sailboat on a light blue sea. Further down the page the water grows darker, with fish, a diver and an orange submarine near the seabed."></div>
+</div>
+<div class="scene port top" role="img" aria-label="Pixel art: the sea at night. A lighthouse beam sweeps the sky, and a constellation of stars is joined by lines along which pulses of light travel." style="--at: 35%">
+  <canvas data-art="links" width="320" height="180" aria-hidden="true"></canvas>
+  <div class="hud"><button class="pause" type="button" aria-pressed="false">Pause</button></div>
 </div>
 
 <div class="page">
@@ -39,7 +42,6 @@
     <h1 id="intro-h">Norm types and links</h1>
     <p>A compliance officer in the blue economy never reads one provision alone. A definition in one treaty decides whether a duty in another applies; an EU regulation carries a treaty into national practice; a clause in the client’s contract can set off a duty or clash with one. BlueLab teaches students to read the texts as a network: every provision gets a norm type, and every relation between two provisions gets a link type.</p>
     </section>
-    <figure class="art out"><canvas data-art="links" width="320" height="180" role="img" aria-label="Pixel art: the sea at night. A lighthouse beam sweeps the sky, and a constellation of stars is joined by lines along which pulses of light travel."></canvas><div class="hud"><button class="pause" type="button" aria-pressed="false">Pause</button></div></figure>
     <figure class="fig"><div class="scroll" tabindex="0" role="group" aria-label="Diagram, scrolls sideways on small screens"><svg viewBox="0 0 460 205" role="img" aria-label="Left, four provisions as separate boxes. Right, four provisions joined by typed arrows: defines, triggers, implements and conflicts."><text class="el" x="60" y="14" text-anchor="middle">isolated provisions</text><g class="k-plain"><rect class="nd" x="10" y="32" width="100" height="28" rx="6"/><text x="60.0" y="51.0" class="nt" text-anchor="middle">provision</text></g><g class="k-plain"><rect class="nd" x="10" y="70" width="100" height="28" rx="6"/><text x="60.0" y="89.0" class="nt" text-anchor="middle">provision</text></g><g class="k-plain"><rect class="nd" x="10" y="108" width="100" height="28" rx="6"/><text x="60.0" y="127.0" class="nt" text-anchor="middle">provision</text></g><g class="k-plain"><rect class="nd" x="10" y="146" width="100" height="28" rx="6"/><text x="60.0" y="165.0" class="nt" text-anchor="middle">provision</text></g><line class="ed" x1="124" y1="106" x2="168.0" y2="106.0"/><path class="ah" d="M176 106L168.0 102.5L168.0 109.5z"/><text class="el" x="330" y="14" text-anchor="middle">a network of typed links</text><g class="k-plain"><rect class="nd" x="200" y="32" width="92" height="28" rx="6"/><text x="246.0" y="51.0" class="nt" text-anchor="middle">provision</text></g><g class="k-plain"><rect class="nd" x="364" y="32" width="92" height="28" rx="6"/><text x="410.0" y="51.0" class="nt" text-anchor="middle">provision</text></g><g class="k-plain"><rect class="nd" x="200" y="152" width="92" height="28" rx="6"/><text x="246.0" y="171.0" class="nt" text-anchor="middle">provision</text></g><g class="k-plain"><rect class="nd" x="364" y="152" width="92" height="28" rx="6"/><text x="410.0" y="171.0" class="nt" text-anchor="middle">provision</text></g><line class="ed" x1="292" y1="46" x2="354.0" y2="46.0"/><path class="ah" d="M362 46L354.0 42.5L354.0 49.5z"/><text class="el" x="327" y="38" text-anchor="middle">defines</text><line class="ed" x1="410" y1="60" x2="410.0" y2="142.0"/><path class="ah" d="M410 150L413.5 142.0L406.5 142.0z"/><text class="el" x="403" y="110" text-anchor="end">triggers</text><line class="ed" x1="246" y1="152" x2="246.0" y2="70.0"/><path class="ah" d="M246 62L242.5 70.0L249.5 70.0z"/><text class="el" x="253" y="98" text-anchor="start">implements</text><line class="ed" x1="292" y1="166" x2="354.0" y2="166.0"/><path class="ah" d="M362 166L354.0 162.5L354.0 169.5z"/><text class="el" x="327" y="196" text-anchor="middle">conflicts</text></svg></div><figcaption>Provisions read one by one, and the same provisions read as a network. From Henrique Marcos and Rohan Nanda, “Trust Through Transparency”, ICON-S Benelux, Leiden, October 2026.</figcaption></figure>
 
     <h2 id="norms">Norm types</h2>
@@ -117,7 +119,7 @@
   <p>BlueLab, AI Due Diligence Lab for the Blue Economy. A Comenius Teaching Fellows project at Maastricht University, funded by <a href="https://www.nko.nl/">NKO</a>, September 2026 to October 2027.</p>
   <p><a href="https://www.nwo.nl/en/projects/zayxj84194">NWO project page</a> and <a href="https://github.com/MaastrichtU-BISS/bluelab">code on GitHub</a>.</p>
 </footer>
-<script src="sea.js?v=15" defer></script>
-<script src="art.js?v=15" defer></script>
+<script src="sea.js?v=16" defer></script>
+<script src="art.js?v=16" defer></script>
 </body>
 </html>

@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=15">
+<link rel="stylesheet" href="style.css?v=16">
 </head>
 <body>
 <canvas class="sea" aria-hidden="true"></canvas>
@@ -30,7 +30,10 @@
       <a href="team.html">Team</a>
     </nav>
   </header>
-  <div class="scene" role="img" aria-label="Pixel art: a small sailboat on a light blue sea. Further down the page the water grows darker, with fish, a diver and an orange submarine near the seabed."></div>
+</div>
+<div class="scene port top" role="img" aria-label="Pixel art: sunrise over the sea. An orange sailboat leaves a port whose cranes stand against the sky." style="--at: 68%">
+  <canvas data-art="pilot" width="320" height="180" aria-hidden="true"></canvas>
+  <div class="hud"><button class="pause" type="button" aria-pressed="false">Pause</button></div>
 </div>
 
 <div class="page">
@@ -39,7 +42,6 @@
     <h1 id="intro-h">The student pilot</h1>
     <p>On 25 November 2026, <span class="m what">sixteen law students<sup>1</sup></span>, most of them in their first year, played compliance officers for a Dutch skincare company. The company wants to develop an ingredient from a marine sponge sampled twice on the same cruise: in Brazil’s waters, under the Nagoya Protocol, and on the high seas, under the BBNJ Agreement.</p>
     </section>
-    <figure class="art out"><canvas data-art="pilot" width="320" height="180" role="img" aria-label="Pixel art: sunrise over the sea. An orange sailboat leaves a port whose cranes stand against the sky."></canvas><div class="hud"><button class="pause" type="button" aria-pressed="false">Pause</button></div></figure>
     <figure><img src="images/pilot-1.jpg" alt="Law students working on laptops during the BlueLab student pilot." fetchpriority="high"><figcaption><span class="m what">1</span> Students at work on the case.</figcaption></figure>
     <p>At every step, an AI tool proposed an answer and the students had to write down why they accepted or overrode it. We had told them that the AI made mistakes on purpose. Even so, many went along with its proposals, a tendency researchers call automation bias.</p>
     <p>We took from this that checking AI output is a skill students have to practise, and that is what the next version of BlueLab trains.</p>
@@ -56,7 +58,7 @@
   <p>BlueLab, AI Due Diligence Lab for the Blue Economy. A Comenius Teaching Fellows project at Maastricht University, funded by <a href="https://www.nko.nl/">NKO</a>, September 2026 to October 2027.</p>
   <p><a href="https://www.nwo.nl/en/projects/zayxj84194">NWO project page</a> and <a href="https://github.com/MaastrichtU-BISS/bluelab">code on GitHub</a>.</p>
 </footer>
-<script src="sea.js?v=15" defer></script>
-<script src="art.js?v=15" defer></script>
+<script src="sea.js?v=16" defer></script>
+<script src="art.js?v=16" defer></script>
 </body>
 </html>

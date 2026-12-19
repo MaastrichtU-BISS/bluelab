@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=15">
+<link rel="stylesheet" href="style.css?v=16">
 </head>
 <body>
 <canvas class="sea" aria-hidden="true"></canvas>
@@ -30,7 +30,10 @@
       <a href="team.html" aria-current="page">Team</a>
     </nav>
   </header>
-  <div class="scene" role="img" aria-label="Pixel art: a small sailboat on a light blue sea. Further down the page the water grows darker, with fish, a diver and an orange submarine near the seabed."></div>
+</div>
+<div class="scene port top" role="img" aria-label="Pixel art: three people row an orange boat across a calm, bright sea, with a lighthouse on the coast behind them." style="--at: 62%">
+  <canvas data-art="crew" width="320" height="180" aria-hidden="true"></canvas>
+  <div class="hud"><button class="pause" type="button" aria-pressed="false">Pause</button></div>
 </div>
 
 <div class="page">
@@ -39,7 +42,6 @@
     <h1 id="intro-h">Team</h1>
     <p>BlueLab is run from the Faculty of Law and the Department of Advanced Computing Sciences at Maastricht University, with the dashboard built at the Brightlands Institute for Smart Society.</p>
     </section>
-    <figure class="art out"><canvas data-art="crew" width="320" height="180" role="img" aria-label="Pixel art: three people row an orange boat across a calm, bright sea, with a lighthouse on the coast behind them."></canvas><div class="hud"><button class="pause" type="button" aria-pressed="false">Pause</button></div></figure>
     <div class="crew out">
       <ul class="people">
         <li><a href="https://www.maastrichtuniversity.nl/r-nanda">Rohan Nanda</a>, PI (Computer Science). <span>Law &amp; Tech Lab and Department of Advanced Computing Sciences. Built the AI behind BlueLab.</span></li>
@@ -55,7 +57,7 @@
   <p>BlueLab, AI Due Diligence Lab for the Blue Economy. A Comenius Teaching Fellows project at Maastricht University, funded by <a href="https://www.nko.nl/">NKO</a>, September 2026 to October 2027.</p>
   <p><a href="https://www.nwo.nl/en/projects/zayxj84194">NWO project page</a> and <a href="https://github.com/MaastrichtU-BISS/bluelab">code on GitHub</a>.</p>
 </footer>
-<script src="sea.js?v=15" defer></script>
-<script src="art.js?v=15" defer></script>
+<script src="sea.js?v=16" defer></script>
+<script src="art.js?v=16" defer></script>
 </body>
 </html>
