@@ -1,5 +1,5 @@
-/* Hallmark · shape: one column of text in a pixel sea · genre: editorial · theme: custom · job: visit · idea: "the page is the sea, light all the way down: a sailboat on the surface, fish and a diver in the margins, the lab submarine over pale sand; photographs and pixel scenes step out of the text column with pixel-cut corners, and dates carry the same highlighter marks as the statute" · vibe: "baby blue, pixel, one voice"
- * paper: one pixel canvas behind the page, sky then water in seven light bands, each a shade bluer; navy ink throughout · accent: sea navy ink · display: Albert Sans · body: Albert Sans · hero: a strip of sky with the boat on the waterline, then the sentence · nav: wordmark and three text links · footer: one line just above the seabed · imagery: the pixel sea behind everything, project photographs inside the column · signature: Article 4(1) of Regulation 511/2014 marked up as a student's first pass
+/* Hallmark · shape: one column of text in a pixel sea · genre: editorial · theme: custom · job: visit · idea: "the page is the sea: a sailboat on the surface at the top, and the further you scroll the deeper and darker the water, past fish and a diver down to the lab submarine on the seabed; photographs and pixel scenes step out of the text column with pixel-cut corners, and claims in the text point to their photograph with the same numbered highlighter marks a student puts on the statute" · vibe: "baby blue to deep navy, pixel, one voice"
+ * paper: one pixel canvas behind the page, sky then water in seven bands from baby blue to deep navy; text turns light in the deep bands · accent: sea navy ink · display: Albert Sans · body: Albert Sans · hero: a strip of sky with the boat on the waterline, then the sentence · nav: wordmark and three text links · footer: one line just above the seabed · imagery: the pixel sea behind everything, project photographs inside the column · signature: Article 4(1) of Regulation 511/2014 marked up as a student's first pass
  * copy: verbatim (the statute is quoted law and cannot be cut) · axes: baby-blue/one-face/navy-ink · posture: light field throughout, the art lives in the background like henriquemarcos.com · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: H, a plain column could be any project; the descent from sailboat to submarine and the marked statute make it this one */
 /* Hallmark · waive 79 · the page is one column of text read like a letter · Henrique asked for a plain letter page like his reference site, so the column runs on without a hero block */
@@ -14,7 +14,7 @@
   --color-paper: oklch(95.5% 0.025 230);
   --color-paper-2: oklch(92% 0.04 230);
   --color-ink: oklch(28% 0.07 255);
-  --color-muted: oklch(38% 0.06 250);
+  --color-muted: oklch(42% 0.06 250);
   --color-rule: oklch(70% 0.06 240);
   --color-accent: oklch(45% 0.13 245);
   --color-focus: oklch(45% 0.16 30);
@@ -23,11 +23,11 @@
   --color-mark-access: oklch(87% 0.07 45);
   --color-mark-terms: oklch(88% 0.05 305);
   --px-sky: #e4f5fe; --px-sky-2: #d8effc; --px-cloud: #ffffff; --px-gull: #5b7a99; --px-foam: #f4fbff;
-  --px-d0: #d3edfb; --px-d1: #c8e8fa; --px-d2: #bde3f8; --px-d3: #b3def6; --px-d4: #a9d9f4; --px-d5: #a0d4f2; --px-d6: #97cff0;
+  --px-d0: #cdeafa; --px-d1: #ade0f7; --px-d2: #74bbe6; --px-d3: #1f5d93; --px-d4: #184d7e; --px-d5: #163f6b; --px-d6: #0b2a4a;
   --px-hull: #e8873a; --px-hull-2: #b9622b; --px-rim: #f6e2c4; --px-mast: #8a5a2b; --px-sail: #ffffff; --px-sail-2: #dbe9f3;
   --px-fish-1: #f29e6b; --px-fish-2: #ffffff; --px-fish-3: #f7d57a; --px-eye: #1d1a1f; --px-bubble: #eef9ff;
   --px-suit: #14181f; --px-fin: #f2c14e; --px-mask: #bfe9ff; --px-skin: #c98f62;
-  --px-glow: #ffffff; --px-sand: #efe2c4; --px-sand-2: #dccba6; --px-weed: #4f9a86; --px-port: #fff2c6; --px-port-rim: #9b4f1f;
+  --px-glow: #7fd3ff; --px-sand: #24364d; --px-sand-2: #1b2b3f; --px-weed: #2f6b66; --px-port: #fff2c6; --px-port-rim: #9b4f1f;
   --color-ink-on-deep: oklch(96% 0.015 230); --color-muted-on-deep: oklch(86% 0.04 230); --color-rule-on-deep: oklch(60% 0.07 240);
   --color-accent-on-deep: oklch(88% 0.09 210); --color-focus-on-deep: oklch(88% 0.13 90); --color-mark-ink: oklch(28% 0.07 255);
   --color-oblig: oklch(88% 0.06 25); --color-oblig-edge: oklch(52% 0.14 25); --color-perm: oklch(89% 0.05 240); --color-perm-edge: oklch(45% 0.12 250);
@@ -132,7 +132,7 @@ h3 { font-size: var(--text-md); font-weight: 700; line-height: 1.3; margin: var(
 .art canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; }
 .art .hud button { color: var(--color-mark-ink); border-color: var(--color-mark-ink); }
 
-/* v12: light sea throughout; photographs and scenes step out of the column with pixel-cut corners */
+/* v12: photographs and scenes step out of the column with pixel-cut corners */
 :root { --wide: min(920px, calc(100vw - 2 * var(--gutter))); --cut: polygon(0 12px, 6px 12px, 6px 6px, 12px 6px, 12px 0, calc(100% - 12px) 0, calc(100% - 12px) 6px, calc(100% - 6px) 6px, calc(100% - 6px) 12px, 100% 12px, 100% calc(100% - 12px), calc(100% - 6px) calc(100% - 12px), calc(100% - 6px) calc(100% - 6px), calc(100% - 12px) calc(100% - 6px), calc(100% - 12px) 100%, 12px 100%, 12px calc(100% - 6px), 6px calc(100% - 6px), 6px calc(100% - 12px), 0 calc(100% - 12px)); }
 figure img, .art canvas, .pages canvas { clip-path: var(--cut); }
 .out { width: var(--wide); margin-left: 50%; transform: translateX(-50%); }
@@ -169,3 +169,9 @@ figure img, .art canvas, .pages canvas { clip-path: var(--cut); }
 .crew figure { margin: 0; }
 .crew img { aspect-ratio: 4 / 5; object-position: center 20%; }
 @media (max-width: 40rem) { .crew { grid-template-columns: minmax(0, 1fr); } }
+.src { margin: var(--space-xs) 0 0; font-size: var(--text-sm); color: var(--color-muted); }
+.src .m, figcaption .m { font-weight: 700; padding-inline: var(--space-2xs); margin-right: var(--space-2xs); }
+.out > .shots { margin-top: 0; }
+div.out { margin-top: var(--space-xl); }
+@media (min-width: 40.01rem) { .pages li:nth-child(even) { margin-top: var(--space-2xl); } .pages li:nth-child(odd) { margin-bottom: var(--space-2xl); } .pages { row-gap: 0; } }
+.art .hud button, .src .m, figcaption .m { color: var(--color-mark-ink); }

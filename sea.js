@@ -1,6 +1,6 @@
-// The page is the sea. A sailboat sits on the surface at the top; the water
-// stays light all the way down, a shade bluer with each band: fish, then a
-// diver, then the lab submarine over a pale sandy seabed.
+// The page is the sea. A sailboat sits on the surface at the top; the further
+// down you scroll, the deeper and darker the water: fish, then a diver, then
+// the lab submarine near the seabed. Text turns light where the water is dark.
 (function () {
   var canvas = document.querySelector(".sea");
   var scene = document.querySelector(".scene");
@@ -13,7 +13,7 @@
    "suit", "fin", "mask", "skin", "glow", "sand", "sand-2", "weed", "port", "port-rim"].forEach(function (k) {
     P[k] = css.getPropertyValue("--px-" + k).trim();
   });
-  var BANDS = ["d0", "d1", "d2", "d3", "d4", "d5", "d6"], DEEP_FROM = 99;
+  var BANDS = ["d0", "d1", "d2", "d3", "d4", "d5", "d6"], DEEP_FROM = 3;
   var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var C = 4, W, H, yW, colL, colR, wide, bounds, seabed, seed;
   var clouds, schools, divers, glows, bubbles;
@@ -54,6 +54,7 @@
     var out = [];
     document.querySelectorAll("main > *").forEach(function (el) {
       if (el.matches("section")) el.querySelectorAll(":scope > *").forEach(function (c) { out.push(c); });
+      else if (el.matches(".log")) el.querySelectorAll(":scope > li > *").forEach(function (c) { out.push(c); });
       else out.push(el);
     });
     var f = document.querySelector("footer"); if (f) out.push(f);
