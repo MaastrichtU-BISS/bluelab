@@ -127,3 +127,6 @@ h3 { font-size: var(--text-md); font-weight: 700; line-height: 1.3; margin: var(
   .fig figcaption { padding-inline: var(--gutter); }
 }
 .fig .ah { fill: currentColor; }
+.art { position: relative; line-height: 0; }
+.art canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+.art .hud button { color: var(--color-mark-ink); border-color: var(--color-mark-ink); }
