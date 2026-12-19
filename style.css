@@ -77,6 +77,7 @@ figure img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
 .pair figure { margin: 0; }
 .pair img { aspect-ratio: 4 / 3; }
 @media (max-width: 40rem) { .pair { grid-template-columns: minmax(0, 1fr); } }
+.wide img { aspect-ratio: auto; }
 .tall img { aspect-ratio: 4 / 5; object-position: center 20%; }
 figcaption { font-size: var(--text-sm); color: var(--color-muted); margin-top: var(--space-xs); }
 .people { list-style: none; margin: var(--space-md) 0 0; padding: 0; }
