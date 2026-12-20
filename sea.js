@@ -16,7 +16,7 @@
    "suit", "fin", "mask", "skin", "glow", "sand", "sand-2", "weed", "port", "port-rim"].forEach(function (k) {
     P[k] = css.getPropertyValue("--px-" + k).trim() || DEF[k];
   });
-  var BANDS = ["d0", "d1", "d2", "d3", "d4", "d5", "d6"], DEEP_FROM = 3;
+  var ALL = ["d0", "d1", "d2", "d3", "d4", "d5", "d6"], BANDS = ALL, DEEP_FROM = 3;
   var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var C = 4, W, H, yW, colL, colR, wide, bounds, seabed, seed;
   var clouds, schools, divers, glows, bubbles;
@@ -88,7 +88,15 @@
     for (var q = 0; q + 1 < B.length; q++) if (B[q + 1].top - B[q].bottom >= 10) open.push([B[q].bottom, B[q + 1].top]);
     bounds = [yW];
     var edged = [];
-    for (var k = 1; k < BANDS.length; k++) {
+    // a page can name its own bands: an element with data-band="dN" opens band dN at the gap above it
+    var marks = [].slice.call(document.querySelectorAll("main [data-band], footer[data-band]"));
+    BANDS = marks.length ? ["d0"].concat(marks.map(function (m) { return m.getAttribute("data-band"); })) : ALL;
+    marks.forEach(function (m) {
+      var g = null; gaps.forEach(function (x) { if (x.next === m) g = x; });
+      var y = g ? g.y : Math.round((m.getBoundingClientRect().top + window.scrollY) / C) - 4;
+      bounds.push(Math.max(y, bounds[bounds.length - 1] + 6)); edged.push(m);
+    });
+    for (var k = marks.length ? BANDS.length : 1; k < BANDS.length; k++) {
       var target = yW + (H - yW) * k / BANDS.length, best = Math.round(target), dist = 1e9;
       var pick = null;
       gaps.forEach(function (g) { if (g.y > bounds[k - 1] + 6 && Math.abs(g.y - target) < dist) { dist = Math.abs(g.y - target); best = g.y; pick = g; } });
@@ -98,7 +106,7 @@
     }
     bounds.push(H);
     B.forEach(function (b) {
-      b.el.classList.toggle("deep", band(Math.round(b.top) + 1) >= DEEP_FROM);
+      b.el.classList.toggle("deep", depth(band(Math.round(b.top) + 1)) >= DEEP_FROM);
       b.el.classList.toggle("edge", edged.indexOf(b.el) >= 0);
     });
     // the classes above can change the page height (edge margins): measure again
@@ -127,20 +135,22 @@
       return Math.round((g[0] + g[1] - hgt) / 2);
     }
     [1, 2, 2, 3].forEach(function (bd) {
-      var l = lane(), n = 3 + Math.floor(rnd() * 3), y = slot(bd, wide ? n * 5 : 4);
+      var l = lane(), n = 3 + Math.floor(rnd() * 3), y = slot(at(bd), wide ? n * 5 : 4);
       if (y !== null) schools.push({ lo: l[0], hi: l[1] - (wide ? 0 : n * 8), x: rnd(), y: y, v: 0.06 + rnd() * 0.06, n: n, row: !wide, c: ["fish-1", "fish-2", "fish-3"][schools.length % 3] });
     });
     [3, 4].forEach(function (bd) {
-      var l = lane(), y = slot(bd, 7);
+      var l = lane(), y = slot(at(bd), 7);
       if (y !== null) divers.push({ lo: l[0], hi: l[1], x: rnd(), y: y, v: 0.05 });
     });
     for (i = 0; i < 40; i++) {
-      var bd2 = 5 + (i % 2), gy0 = bounds[bd2], gy1 = Math.min(bounds[bd2 + 1], seabed);
+      var bd2 = at(5 + (i % 2)), gy0 = bounds[bd2], gy1 = Math.min(bounds[bd2 + 1], seabed);
       if (gy1 > gy0) glows.push({ x: wide ? lane()[0] + rnd() * 20 : (rnd() < 0.5 ? 1 + rnd() * 3 : W - 2 - rnd() * 3), y: gy0 + rnd() * (gy1 - gy0), p: rnd() * 40 });
     }
     for (i = 0; i < Math.round((H - yW) / 70); i++) bubbles.push({ x: wide ? lane()[0] + rnd() * 20 : (rnd() < 0.5 ? 1 + rnd() * 3 : W - 2 - rnd() * 3), y0: rnd(), v: 0.15 + rnd() * 0.2 });
   }
 
+  function depth(i) { return i < 0 ? -1 : +BANDS[i].slice(1); }
+  function at(d) { var r = 0; for (var i = 0; i < BANDS.length; i++) if (depth(i) <= d) r = i; return r; }
   function band(y) { for (var i = BANDS.length - 1; i >= 0; i--) if (y >= bounds[i]) return i; return -1; }
   function swim(o, t, span) {                       // ping-pong between lo and hi
     var p = (o.x * 2 * span + t * o.v) % (2 * span);
@@ -185,7 +195,7 @@
     });
     bubbles.forEach(function (b) {
       var top = yW + 2, span = seabed - top, y = seabed - ((b.y0 * span + t * b.v) % span);
-      if (band(Math.round(y)) < 5) px(Math.round(b.x + Math.sin(t / 6 + b.y0 * 9)), Math.round(y), P.bubble);
+      if (depth(band(Math.round(y))) < 5) px(Math.round(b.x + Math.sin(t / 6 + b.y0 * 9)), Math.round(y), P.bubble);
     });
     glows.forEach(function (g) { if (still || Math.floor((t + g.p) / 6) % 3) px(Math.round(g.x), Math.round(g.y), P.glow); });
 

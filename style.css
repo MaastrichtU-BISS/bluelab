@@ -230,7 +230,25 @@ table.data tbody th { font-weight: 400; }
 @media (max-width: 40rem) { .heads { grid-template-columns: minmax(0, 1fr); } .heads li { display: grid; grid-template-columns: 96px minmax(0, 1fr); column-gap: var(--space-md); } .heads img { grid-row: 1 / 5; } .heads p:first-of-type { margin-top: 0; } }
 .logos { list-style: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-lg) var(--space-xl); margin: var(--space-xl) 0 0; padding: var(--space-lg); background: var(--color-paper); clip-path: var(--cut); }
 .logos img { display: block; height: 44px; width: auto; }
-.logos img.logo-wide { height: 30px; }
+.logos img.logo-stack { height: 58px; }
 .logos + .src { text-align: center; }
 .foot-links { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-lg); }
 .cite { padding-left: var(--space-lg); border-left: 1px solid var(--color-rule); overflow-wrap: anywhere; }
+/* v22 · a calmer home: one deep band for contents, latest and logos */
+.toc.compact { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-xl); margin-top: var(--space-md); border-top: 0; }
+.toc.compact li { padding-block: var(--space-2xs); border-bottom: 0; }
+.toc.compact span { display: inline; font-size: var(--text-sm); color: var(--color-muted); }
+.log.brief > li { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); column-gap: var(--space-md); margin-top: var(--space-sm); }
+.log.brief .when { padding-top: 0.2em; }
+.log.brief .when + p { margin: 0; }
+.logos.row { flex-wrap: nowrap; justify-content: space-between; gap: var(--space-md); padding: var(--space-md) var(--space-lg); }
+.logos.row img { height: 36px; }
+.logos.row img.logo-stack { height: 46px; }
+@media (max-width: 40rem) {
+  .toc.compact { grid-template-columns: minmax(0, 1fr); }
+  .log.brief > li { grid-template-columns: minmax(0, 1fr); }
+  .logos.row { gap: var(--space-xs); padding: var(--space-sm); }
+  .logos.row li { flex: 0 1 auto; min-width: 0; }
+  .logos.row img { height: auto; max-height: 22px; max-width: 100%; }
+  .logos.row img.logo-stack { max-height: 30px; }
+}
