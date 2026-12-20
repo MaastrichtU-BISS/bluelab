@@ -252,7 +252,7 @@ function crew(){
   const RP=s.list(['#ffffff','#c9eefa','#8fd2e8','#5fb4d6','#8fd2e8','#c9eefa']);s.cycle(RP,6,5);
   const HO=s.c('#e8873a'),HO2=s.c('#b9622b'),RIM=s.c('#f6e2c4'),IN=s.c('#8a4a22'),OAR=s.c('#f3e2c0'),OAR2=s.c('#c9a877');
   const SKIN=[s.c('#c98f62'),s.c('#b97a4e'),s.c('#a8683f')],HAIR=s.c('#231a1c'),SH=[s.c('#3c6e4f'),s.c('#d9c8a6'),s.c('#5b6770')];
-  const LAND=s.c('#8fb8c9'),LAND2=s.c('#a9cbd8'),LH=s.c('#ffffff'),LH2=s.c('#e0593f'),GU=s.c('#5b7a99'),FL=s.c('#2f6fb5'),FL2=s.c('#ffffff'),SHD=s.c('#1b4f7d');
+  const LAND=s.c('#8fb8c9'),LAND2=s.c('#a9cbd8'),LH=s.c('#ffffff'),LH2=s.c('#e0593f'),GU=s.c('#5b7a99'),FL2=s.c('#ffffff'),NLR=s.c('#ae1c28'),NLB=s.c('#21468b'),SHD=s.c('#1b4f7d');
   for(let y=0;y<180;y++)for(let x=0;x<320;x++){
     if(y<H){s.dith(x,y,SK,12,Math.pow(y/H,1.1));
       if(y>10&&y<70){const n=vn2(x/40,y/7,5)+.3*vn2(x/12,y/3,6);if(n>.82)s.dith(x,y,CL,4,(y-10)/60*.8+(n-.82))}
@@ -269,7 +269,7 @@ function crew(){
     for(let k=0;k<14;k++){const w=46-k*2;for(let x=-w;x<=w;x++)if(bay(x+90,k)<.5-k/30)s.set(bx+x+Math.round(Math.sin(k*.8+t)*1.5),wl+7+k,SHD)}
     for(let r=0;r<7;r++){const l=-48+r*3,rt=52-r*2;for(let x=l;x<=rt;x++)s.set(bx+x,y0-4+r,r===0?RIM:r<2?IN:r<5?HO:HO2)}
     s.rect(bx+52,y0-6,3,3,RIM);s.rect(bx-50,y0-6,3,3,RIM);
-    s.line(bx-49,y0-6,bx-49,y0-20,IN);s.rect(bx-48,y0-20,8,5,FL);s.rect(bx-48,y0-18,8,1,FL2);
+    s.line(bx-49,y0-6,bx-49,y0-21,IN);{const wv=Math.sin(t*3)>0?1:0;for(let x=0;x<9;x++){const d=(x>4?wv:0);s.rect(bx-48+x,y0-21+d,1,2,NLR);s.rect(bx-48+x,y0-19+d,1,2,FL2);s.rect(bx-48+x,y0-17+d,1,2,NLB)}}
     [-24,0,24].forEach((ox,i)=>{
       const lean=Math.round(sw*2),px=bx+ox+lean;
       s.rect(px-3,y0-13,7,9,SH[i]);s.rect(px-2,y0-19,5,5,SKIN[i]);s.rect(px-2,y0-20,5,2,HAIR);if(i===1)s.rect(px-3,y0-19,1,4,HAIR);
