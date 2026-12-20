@@ -203,3 +203,33 @@ div.out { margin-top: var(--space-xl); }
 /* v16: inner pages open with their scene as a full-width cover, like the home; the sailboat strip is gone */
 .port.top canvas { height: min(46svh, 56.25vw); object-position: 50% var(--at, 50%); }
 @media (max-width: 619px) { .port.top canvas { height: auto; } }
+/* v19 · the lab: numbers, steps, tags, data table, people heads, partner logos */
+.numbers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-lg) var(--space-lg); margin: var(--space-lg) 0 0; }
+.numbers div { border-top: 1px solid var(--color-rule); padding-top: var(--space-sm); min-width: 0; }
+.numbers dt { font-size: 2.25rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.numbers dd { margin: var(--space-2xs) 0 0; font-size: var(--text-sm); color: var(--color-muted); }
+@media (max-width: 40rem) { .numbers { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.steps { margin: var(--space-md) 0 0; padding-left: var(--space-lg); }
+.steps li + li { margin-top: var(--space-xs); }
+.steps span { color: var(--color-muted); }
+.cols { columns: 2; column-gap: var(--space-xl); }
+.cols li { break-inside: avoid; }
+@media (max-width: 40rem) { .cols { columns: 1; } }
+.tag { display: inline-block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.02em; padding: 0 var(--space-xs); margin-right: var(--space-xs); border: 1px solid currentColor; border-radius: 999px; vertical-align: 0.1em; }
+.plan { color: var(--color-muted); }
+table.data { width: 100%; border-collapse: collapse; margin-top: var(--space-md); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+table.data caption { caption-side: bottom; text-align: left; padding-top: var(--space-xs); color: var(--color-muted); }
+table.data th, table.data td { padding: var(--space-xs) var(--space-sm) var(--space-xs) 0; border-bottom: 1px solid var(--color-rule); text-align: left; vertical-align: top; }
+table.data td { text-align: right; width: 4.5em; }
+table.data thead th:not(:first-child) { text-align: right; }
+table.data tbody th { font-weight: 400; }
+.heads { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-lg); margin-top: var(--space-xl); }
+.heads img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; clip-path: var(--cut); }
+.heads p { margin: var(--space-2xs) 0 0; }
+.heads p:first-of-type { margin-top: var(--space-sm); font-weight: 700; }
+@media (max-width: 40rem) { .heads { grid-template-columns: minmax(0, 1fr); } .heads li { display: grid; grid-template-columns: 96px minmax(0, 1fr); column-gap: var(--space-md); } .heads img { grid-row: 1 / 5; } .heads p:first-of-type { margin-top: 0; } }
+.logos { list-style: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-lg) var(--space-xl); margin: var(--space-xl) 0 0; padding: var(--space-lg); background: var(--color-paper); clip-path: var(--cut); }
+.logos img { display: block; height: 44px; width: auto; }
+.logos + .src { text-align: center; }
+.foot-links { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-lg); }
+.cite { padding-left: var(--space-lg); border-left: 1px solid var(--color-rule); overflow-wrap: anywhere; }

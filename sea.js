@@ -67,7 +67,7 @@
     });
   }
 
-  function layout() {
+  function layout(pass) {
     canvas.style.height = "0px"; canvas.style.width = "0px";
     var de = document.documentElement;
     C = de.clientWidth >= 1100 ? 5 : 4;
@@ -101,6 +101,15 @@
       b.el.classList.toggle("deep", band(Math.round(b.top) + 1) >= DEEP_FROM);
       b.el.classList.toggle("edge", edged.indexOf(b.el) >= 0);
     });
+    // the classes above can change the page height (edge margins): measure again
+    canvas.style.height = "0px";
+    var H2 = Math.ceil(Math.max(document.body.scrollHeight, de.scrollHeight) / C);
+    canvas.style.height = H * C + "px";
+    if (H2 !== H) {
+      if (!pass) return layout(1);
+      H = H2; canvas.height = H; canvas.style.height = H * C + "px";
+      bounds[bounds.length - 1] = H; seabed = H - 24;
+    }
 
     // creatures by depth; in the margins on wide screens, across the page on narrow ones
     seed = 11; clouds = []; schools = []; divers = []; glows = []; bubbles = [];
@@ -224,6 +233,9 @@
     else if (!document.hidden && !still && !raf) raf = requestAnimationFrame(frame);
   });
   new ResizeObserver(function () { layout(); draw(t); }).observe(document.body);
+  function relayout() { layout(); draw(t); }
+  window.addEventListener("load", relayout);
+  document.querySelectorAll("img").forEach(function (i) { if (!i.complete) i.addEventListener("load", relayout); });
   layout(); draw(t);
   if (document.fonts) document.fonts.ready.then(function () { layout(); draw(t); });
   if (!still) raf = requestAnimationFrame(frame);

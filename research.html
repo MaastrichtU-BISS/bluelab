@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>Research, BlueLab</title>
+<meta name="description" content="BlueLab research: blue-economy law as a provision graph with eight link types, and checking AI output as a professional competence for lawyers.">
+<meta property="og:title" content="Research, BlueLab">
+<meta property="og:description" content="BlueLab research: blue-economy law as a provision graph with eight link types, and checking AI output as a professional competence for lawyers.">
+<meta property="og:image" content="https://bluelabmaastricht.com/images/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' shape-rendering='crispEdges'%3E%3Crect width='100' height='100' fill='%23dff2fd'/%3E%3Crect x='10' y='60' width='80' height='10' fill='%233a8fc4'/%3E%3Crect x='25' y='50' width='50' height='10' fill='%23f2e6cf'/%3E%3Crect x='35' y='30' width='10' height='20' fill='%23f2e6cf'/%3E%3Crect x='55' y='30' width='10' height='20' fill='%23e08a3c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=19">
+</head>
+<body>
+<canvas class="sea" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Skip to content</a>
+<div class="page">
+  <header>
+    <a class="name" href="index.html">BlueLab</a>
+    <nav aria-label="Main">
+      <a href="research.html" aria-current="page">Research</a>
+      <a href="platform.html">Platform</a>
+      <a href="cases.html">Cases</a>
+      <a href="pilot.html">Teaching</a>
+      <a href="workshop.html">Practice</a>
+      <a href="outputs.html">Outputs</a>
+      <a href="team.html">People</a>
+    </nav>
+  </header>
+</div>
+<div class="scene port top" role="img" aria-label="Pixel art: the sea at night. A lighthouse beam sweeps the sky, and a constellation of stars is joined by lines along which pulses of light travel." style="--at: 35%">
+  <canvas data-art="links" width="320" height="180" aria-hidden="true"></canvas>
+  <div class="hud"><button class="pause" type="button" aria-pressed="false">Pause</button></div>
+</div>
+<div class="page">
+  <main id="main">
+    <section class="intro" aria-labelledby="intro-h">
+    <h1 id="intro-h">Research</h1>
+    <p>BlueLab asks how people should supervise AI when a company’s obligations are spread across treaties, EU regulations and contracts that define, trigger and limit one another. We study it in two places at once: in the structure of the law, and in what students do when an AI proposes an answer.</p>
+    </section>
+
+    <h2>Law as a network: the provision graph</h2>
+    <p>Most compliance tools treat provisions as separate units. In blue-economy law the answer usually lies between them: a definition in one treaty decides whether a duty in another applies, and an EU regulation carries a treaty into practice. BlueLab represents the law as a provision graph. Every provision is a node labelled with its norm type; every relation between two provisions is an edge carrying one of eight link types.</p>
+    <p>The eight link types fall into three groups by how hard they are to detect. Definitions, carve-outs, safe harbours and routing usually come with a textual cue and can be found by rules. Triggering and implementation need a rule to propose the link and a language model to confirm it. Conflict and cumulation can only be attempted by a language model, and these are the links a student should check hardest. <a href="norms-links.html">Norm types and links, with diagrams</a></p>
+
+    <h2>Why marine genetic resources first</h2>
+    <p>Our cases start where blue-economy law is densest: a company uses a marine organism, sampled in one country’s waters or on the high seas, and must show it was obtained lawfully. The Nagoya Protocol, the BBNJ Agreement, EU law and the client’s own contract all bear on one sample, and much of what they ask for is a record of origin.</p>
+    <div class="law">
+      <p class="ref">Regulation (EU) No 511/2014, Article 4(1), as a student marks it</p>
+      <blockquote><span class="m who">Users<sup>1</sup></span> shall <span class="m what">exercise due diligence<sup>2</sup></span> to ascertain that genetic resources and traditional knowledge associated with genetic resources which they utilise <span class="m access">have been accessed in accordance with applicable access and benefit-sharing legislation or regulatory requirements<sup>3</sup></span>, and that <span class="m terms">benefits are fairly and equitably shared upon mutually agreed terms<sup>4</sup></span>, in accordance with any applicable legislation or regulatory requirements.</blockquote>
+      <ol>
+        <li>The client is a user, so the duty is the client’s.</li>
+        <li>A duty of conduct: record what was checked, and when.</li>
+        <li>Linked to the provider country’s access rules, through Article 15 of the Nagoya Protocol.</li>
+        <li>Linked to the contract the client signed for the sample.</li>
+      </ol>
+    </div>
+    <p>The AI proposes marks and links like these. The student accepts or overrides each one and writes down why.</p>
+
+    <h2>Checking AI as a professional skill</h2>
+    <p>When an AI drafts part of a piece of legal advice, the lawyer who signs it stays responsible, and in practice that responsibility is exercised by checking: that every cited source exists, says what the advice claims, and that nothing relevant is missing. BlueLab treats this checking as a competence to be taught, so its guardrails hand problems back to the student instead of fixing them. A tool that corrects errors silently teaches that the output can be trusted.</p>
+    <p>In the pilot, many students accepted the AI’s proposals even after we told them it had made mistakes on purpose, a pattern researchers call automation bias. That is the behaviour BlueLab is built to change. <a href="pilot.html">The pilot</a></p>
+
+    <h2>Questions we are working on</h2>
+    <ul class="people">
+      <li><strong>How accurate are students against the expert answer?</strong> <span>Norm types, links and citations, compared with the expert answer key for each case.</span></li>
+      <li><strong>Which errors do students catch?</strong> <span>Those the system flags, and those it cannot flag, such as a real provision cited for a claim it does not support.</span></li>
+      <li><strong>Whose answer is the right one?</strong> <span>Several legal experts annotating the same case independently, a measure of their agreement, and discussion where they differ.</span></li>
+      <li><strong>Do the habits carry over?</strong> <span>BlueLab works on a curated library; practice has none.</span></li>
+    </ul>
+
+    <h2>Publications</h2>
+    <p class="plan"><span class="tag">Planned</span> Papers on the provision graph and on checking AI as a professional competence are in preparation. They will be listed on <a href="outputs.html">Outputs</a>.</p>
+  </main>
+</div>
+<footer>
+  <p>BlueLab, AI Due Diligence Lab for the Blue Economy, Maastricht University. A Comenius Teaching Fellows project funded through <a href="https://www.nwo.nl/en/projects/zayxj84194">NWO</a> (file 40.5.26865.119, <a href="https://doi.org/10.61686/ZAYXJ84194">doi:10.61686/ZAYXJ84194</a>), September 2026 to October 2027.</p>
+  <ul class="foot-links"><li><a href="news.html">News</a></li><li><a href="open.html">Open resources and how to cite</a></li><li><a href="norms-links.html">Norm types and links</a></li><li><a href="https://github.com/MaastrichtU-BISS/bluelab">Code on GitHub</a></li></ul>
+</footer>
+<script src="sea.js?v=19" defer></script>
+<script src="art.js?v=19" defer></script>
+</body>
+</html>

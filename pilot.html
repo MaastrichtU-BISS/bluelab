@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light only">
-<title>Student pilot, BlueLab</title>
-<meta name="description" content="In November 2026, sixteen law students tested the first version of the BlueLab dashboard on a full compliance case.">
-<meta property="og:title" content="Student pilot, BlueLab">
-<meta property="og:description" content="In November 2026, sixteen law students tested the first version of the BlueLab dashboard on a full compliance case.">
+<title>Teaching, BlueLab</title>
+<meta name="description" content="BlueLab in the classroom: the first student pilot with sixteen law students in November 2026, what they told us, and the Legal Analytics course in 2027.">
+<meta property="og:title" content="Teaching, BlueLab">
+<meta property="og:description" content="BlueLab in the classroom: the first student pilot with sixteen law students in November 2026, what they told us, and the Legal Analytics course in 2027.">
 <meta property="og:image" content="https://bluelabmaastricht.com/images/pilot-1.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' shape-rendering='crispEdges'%3E%3Crect width='100' height='100' fill='%23dff2fd'/%3E%3Crect x='10' y='60' width='80' height='10' fill='%233a8fc4'/%3E%3Crect x='25' y='50' width='50' height='10' fill='%23f2e6cf'/%3E%3Crect x='35' y='30' width='10' height='20' fill='%23f2e6cf'/%3E%3Crect x='55' y='30' width='10' height='20' fill='%23e08a3c'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=18">
+<link rel="stylesheet" href="style.css?v=19">
 </head>
 <body>
 <canvas class="sea" aria-hidden="true"></canvas>
@@ -22,12 +22,13 @@
   <header>
     <a class="name" href="index.html">BlueLab</a>
     <nav aria-label="Main">
-      <a href="case.html">The case</a>
-      <a href="norms-links.html">Norm types and links</a>
-      <a href="pilot.html" aria-current="page">Pilot</a>
-      <a href="workshop.html">Workshop</a>
-      <a href="why.html">Why BlueLab</a>
-      <a href="team.html">Team</a>
+      <a href="research.html">Research</a>
+      <a href="platform.html">Platform</a>
+      <a href="cases.html">Cases</a>
+      <a href="pilot.html" aria-current="page">Teaching</a>
+      <a href="workshop.html">Practice</a>
+      <a href="outputs.html">Outputs</a>
+      <a href="team.html">People</a>
     </nav>
   </header>
 </div>
@@ -35,30 +36,52 @@
   <canvas data-art="pilot" width="320" height="180" aria-hidden="true"></canvas>
   <div class="hud"><button class="pause" type="button" aria-pressed="false">Pause</button></div>
 </div>
-
 <div class="page">
   <main id="main">
     <section class="intro" aria-labelledby="intro-h">
-    <h1 id="intro-h">The student pilot</h1>
-    <p>On 25 November 2026, <span class="m what">sixteen law students<sup>1</sup></span>, most of them in their first year, played compliance officers for a Dutch skincare company. The company wants to develop an ingredient from a marine sponge sampled twice on the same cruise: in Brazil’s waters, under the Nagoya Protocol, and on the high seas, under the BBNJ Agreement.</p>
+    <h1 id="intro-h">Teaching</h1>
+    <p>BlueLab is built for the third-year Legal Analytics course of the Maastricht law bachelor, and tested first with volunteers. Students work as sustainability compliance officers and hand in what a junior would: a register of obligations, a map of how they connect, and a memo to the client.</p>
     </section>
+
+    <h2>The first pilot</h2>
+    <p>On 25 November 2026, <span class="m what">sixteen law students<sup>1</sup></span>, most of them in their first year, played compliance officers for a Dutch skincare company. The company wants to develop an ingredient from a marine sponge sampled twice on the same cruise: in Brazil’s waters, under the Nagoya Protocol, and on the high seas, under the BBNJ Agreement.</p>
     <figure><img src="images/pilot-1.jpg" alt="Law students working on laptops during the BlueLab student pilot." fetchpriority="high"><figcaption><span class="m what">1</span> Students at work on the case.</figcaption></figure>
     <p>At every step, an AI tool proposed an answer and the students had to write down why they accepted or overrode it. We had told them that the AI made mistakes on purpose. Even so, many went along with its proposals, a tendency researchers call automation bias.</p>
-    <p>We took from this that checking AI output is a skill students have to practise, and that is what the next version of BlueLab trains.</p>
+    <p>We took from this that checking AI output is a skill students have to practise, and that is what the next version of BlueLab trains: a short demonstration first, more time to read, and an AI that explains why it proposes a link.</p>
     <div class="out">
       <div class="shots pano">
         <figure><img src="images/pilot-2.jpg" alt="The BlueLab student pilot room, with students at laptops around the tables." loading="lazy"></figure>
       </div>
       <p class="src">The pilot room, 25 November 2026.</p>
     </div>
-    <p><a href="workshop.html">The practitioner workshop</a></p>
+
+    <h3>What the students told us</h3>
+    <table class="data">
+      <caption>Anonymous questionnaire, 14 respondents</caption>
+      <thead><tr><th scope="col">Statement</th><th scope="col">Agree</th><th scope="col">Neutral</th><th scope="col">Disagree</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">The professional role made the task more realistic</th><td>13</td><td>1</td><td>0</td></tr>
+        <tr><th scope="row">I would recommend this session to other students</th><td>13</td><td>1</td><td>0</td></tr>
+        <tr><th scope="row">The AI tool was useful for my analysis</th><td>11</td><td>3</td><td>0</td></tr>
+        <tr><th scope="row">I needed to check the AI against the legal sources</th><td>11</td><td>3</td><td>0</td></tr>
+        <tr><th scope="row">It helped me understand how to approach a compliance task</th><td>9</td><td>5</td><td>0</td></tr>
+        <tr><th scope="row">The workflow was clear and easy to follow</th><td>8</td><td>4</td><td>2</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Next</h2>
+    <ul class="people">
+      <li><strong>Legal Analytics, 2027.</strong> <span><span class="tag">Planned</span> BlueLab moves into the compulsory course. Teams work through cases of rising difficulty, after a short module on ESG in the blue economy.</span></li>
+      <li><strong>An open teaching package.</strong> <span><span class="tag">Planned</span> Cases, worksheets, rubrics and a prompt guide, published with a DOI under a CC BY licence so other courses can run them.</span></li>
+    </ul>
+    <p>Teaching a course where BlueLab could fit? <a href="team.html#join">Write to us</a>.</p>
   </main>
 </div>
 <footer>
-  <p>BlueLab, AI Due Diligence Lab for the Blue Economy. A Comenius Teaching Fellows project at Maastricht University, funded by <a href="https://www.nko.nl/">NKO</a>, September 2026 to October 2027.</p>
-  <p><a href="https://www.nwo.nl/en/projects/zayxj84194">NWO project page</a> and <a href="https://github.com/MaastrichtU-BISS/bluelab">code on GitHub</a>.</p>
+  <p>BlueLab, AI Due Diligence Lab for the Blue Economy, Maastricht University. A Comenius Teaching Fellows project funded through <a href="https://www.nwo.nl/en/projects/zayxj84194">NWO</a> (file 40.5.26865.119, <a href="https://doi.org/10.61686/ZAYXJ84194">doi:10.61686/ZAYXJ84194</a>), September 2026 to October 2027.</p>
+  <ul class="foot-links"><li><a href="news.html">News</a></li><li><a href="open.html">Open resources and how to cite</a></li><li><a href="norms-links.html">Norm types and links</a></li><li><a href="https://github.com/MaastrichtU-BISS/bluelab">Code on GitHub</a></li></ul>
 </footer>
-<script src="sea.js?v=18" defer></script>
-<script src="art.js?v=18" defer></script>
+<script src="sea.js?v=19" defer></script>
+<script src="art.js?v=19" defer></script>
 </body>
 </html>

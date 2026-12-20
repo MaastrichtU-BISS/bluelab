@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>Cases, BlueLab</title>
+<meta name="description" content="BlueLab cases: invented companies with real legal problems at sea, a pack of treaty and EU texts, and an expert answer key.">
+<meta property="og:title" content="Cases, BlueLab">
+<meta property="og:description" content="BlueLab cases: invented companies with real legal problems at sea, a pack of treaty and EU texts, and an expert answer key.">
+<meta property="og:image" content="https://bluelabmaastricht.com/images/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' shape-rendering='crispEdges'%3E%3Crect width='100' height='100' fill='%23dff2fd'/%3E%3Crect x='10' y='60' width='80' height='10' fill='%233a8fc4'/%3E%3Crect x='25' y='50' width='50' height='10' fill='%23f2e6cf'/%3E%3Crect x='35' y='30' width='10' height='20' fill='%23f2e6cf'/%3E%3Crect x='55' y='30' width='10' height='20' fill='%23e08a3c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=19">
+</head>
+<body>
+<canvas class="sea" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Skip to content</a>
+<div class="page">
+  <header>
+    <a class="name" href="index.html">BlueLab</a>
+    <nav aria-label="Main">
+      <a href="research.html">Research</a>
+      <a href="platform.html">Platform</a>
+      <a href="cases.html" aria-current="page">Cases</a>
+      <a href="pilot.html">Teaching</a>
+      <a href="workshop.html">Practice</a>
+      <a href="outputs.html">Outputs</a>
+      <a href="team.html">People</a>
+    </nav>
+  </header>
+</div>
+<div class="scene port top" role="img" aria-label="Pixel art: a reef seen under water, with orange, purple and yellow sponges and shafts of light. A small yellow submarine shines its lamp on the largest sponge." style="--at: 60%">
+  <canvas data-art="case" width="320" height="180" aria-hidden="true"></canvas>
+  <div class="hud"><button class="pause" type="button" aria-pressed="false">Pause</button></div>
+</div>
+<div class="page">
+  <main id="main">
+    <section class="intro" aria-labelledby="intro-h">
+    <h1 id="intro-h">Cases</h1>
+    <p>Every BlueLab case is an invented company with a real legal problem at sea, a pack of treaty and EU texts, and an expert answer that students’ work is compared with. The companies are fictional; the law is not.</p>
+    </section>
+
+    <h2>Ready</h2>
+    <ul class="people toc">
+      <li><a href="case.html">Coralina Cosmetics</a> <span>A Utrecht skincare company and a marine sponge sampled twice on one cruise, once in Brazil’s waters and once on the high seas. The contract claims Brazilian rights over the high-seas sample, and students have to spot it. Used in the 2026 pilot.</span></li>
+      <li id="halden"><strong>Halden Biocatalysis</strong> <span>A Delft enzyme company that never collected an organism: it found a gene in an open sequence archive, from high-seas sediment sampled in 2019, and made the enzyme from synthetic DNA. In 2026 it sends a ship back to the same spot. A partner in Osaka wants proof of lawful origin within eight weeks. Expert answer: 45 provisions, 23 links and a four-part memo.</span></li>
+    </ul>
+
+    <h2>In preparation</h2>
+    <ul class="people">
+      <li><strong>NovaMare Biotech</strong> <span>A cosmetics research company turns a deep-sea microbe from the Clarion-Clipperton Zone into a sunscreen ingredient.</span></li>
+      <li><strong>AgriSeed Global</strong> <span>A Dutch plant breeder develops a maize hybrid from genebank material under the plant treaty’s multilateral system.</span></li>
+      <li><strong>EthnoPharma Discovery</strong> <span>A pharmaceutical company builds a drug candidate on a plant used by indigenous communities, and files patents.</span></li>
+    </ul>
+
+    <h2>Ideas from practitioners</h2>
+    <p>At the <a href="workshop.html">2026 workshop</a>, academics and practitioners proposed more cases than one year can hold:</p>
+    <ul class="people">
+      <li><strong>Work backwards.</strong> <span>Hand students a finished AI memo with errors in it and ask them to find them.</span></li>
+      <li><strong>One directive, three languages.</strong> <span>Dutch, Belgian and German implementations of the same EU rule, worded differently.</span></li>
+      <li><strong>Trace a product.</strong> <span>Supply-chain due diligence back to the origin, and forward when trade controls apply.</span></li>
+      <li><strong>Scan for change.</strong> <span>What else moves when one product, parameter or rule changes.</span></li>
+    </ul>
+  </main>
+</div>
+<footer>
+  <p>BlueLab, AI Due Diligence Lab for the Blue Economy, Maastricht University. A Comenius Teaching Fellows project funded through <a href="https://www.nwo.nl/en/projects/zayxj84194">NWO</a> (file 40.5.26865.119, <a href="https://doi.org/10.61686/ZAYXJ84194">doi:10.61686/ZAYXJ84194</a>), September 2026 to October 2027.</p>
+  <ul class="foot-links"><li><a href="news.html">News</a></li><li><a href="open.html">Open resources and how to cite</a></li><li><a href="norms-links.html">Norm types and links</a></li><li><a href="https://github.com/MaastrichtU-BISS/bluelab">Code on GitHub</a></li></ul>
+</footer>
+<script src="sea.js?v=19" defer></script>
+<script src="art.js?v=19" defer></script>
+</body>
+</html>

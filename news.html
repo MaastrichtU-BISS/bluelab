@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>News, BlueLab</title>
+<meta name="description" content="What has happened in BlueLab, newest first.">
+<meta property="og:title" content="News, BlueLab">
+<meta property="og:description" content="What has happened in BlueLab, newest first.">
+<meta property="og:image" content="https://bluelabmaastricht.com/images/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' shape-rendering='crispEdges'%3E%3Crect width='100' height='100' fill='%23dff2fd'/%3E%3Crect x='10' y='60' width='80' height='10' fill='%233a8fc4'/%3E%3Crect x='25' y='50' width='50' height='10' fill='%23f2e6cf'/%3E%3Crect x='35' y='30' width='10' height='20' fill='%23f2e6cf'/%3E%3Crect x='55' y='30' width='10' height='20' fill='%23e08a3c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=19">
+</head>
+<body>
+<canvas class="sea" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Skip to content</a>
+<div class="page">
+  <header>
+    <a class="name" href="index.html">BlueLab</a>
+    <nav aria-label="Main">
+      <a href="research.html">Research</a>
+      <a href="platform.html">Platform</a>
+      <a href="cases.html">Cases</a>
+      <a href="pilot.html">Teaching</a>
+      <a href="workshop.html">Practice</a>
+      <a href="outputs.html">Outputs</a>
+      <a href="team.html">People</a>
+    </nav>
+  </header>
+</div>
+<div class="scene port top" role="img" aria-label="Pixel art: sunrise over the sea. An orange sailboat leaves a port whose cranes stand against the sky." style="--at: 30%">
+  <canvas data-art="pilot" width="320" height="180" aria-hidden="true"></canvas>
+  <div class="hud"><button class="pause" type="button" aria-pressed="false">Pause</button></div>
+</div>
+<div class="page">
+  <main id="main">
+    <section class="intro" aria-labelledby="intro-h">
+    <h1 id="intro-h">News</h1>
+    <p>What has happened in BlueLab, newest first.</p>
+    </section>
+    <ul class="log">
+      <li><p class="when">18 December 2026</p><p>BlueLab gets its own site, <a href="index.html">bluelabmaastricht.com</a>.</p></li>
+      <li><p class="when">9 December 2026</p><p>A written summary of the practitioner workshop goes to everyone who took part, for their comments.</p></li>
+      <li><p class="when">4 December 2026</p><p>First <a href="workshop.html">practitioner workshop</a>: academics from Utrecht, Amsterdam and Maastricht and practitioners from multinational companies review the pilot.</p></li>
+      <li><p class="when">25 November 2026</p><p>First <a href="pilot.html">student pilot</a>: sixteen law students work the <a href="case.html">Coralina case</a> as compliance officers.</p></li>
+      <li><p class="when">3 November 2026</p><p>BlueLab presented at the Maastricht Law and Tech Lab.</p></li>
+      <li><p class="when">29 October 2026</p><p>BlueLab presented to law students at ELSA Maastricht.</p></li>
+      <li><p class="when">26–27 October 2026</p><p>The provision graph presented at ICON-S Benelux in Leiden.</p></li>
+      <li><p class="when">21 September 2026</p><p>The expert answer for the <a href="cases.html#halden">Halden case</a> is complete: 45 provisions, 23 links, a four-part memo.</p></li>
+      <li><p class="when">20 September 2026</p><p>The legal library is frozen as version 1.0: nine instruments, 1,061 provisions, each with its own identifier.</p></li>
+      <li><p class="when">1 September 2026</p><p>BlueLab starts, funded by a Comenius Teaching Fellowship.</p></li>
+    </ul>
+  </main>
+</div>
+<footer>
+  <p>BlueLab, AI Due Diligence Lab for the Blue Economy, Maastricht University. A Comenius Teaching Fellows project funded through <a href="https://www.nwo.nl/en/projects/zayxj84194">NWO</a> (file 40.5.26865.119, <a href="https://doi.org/10.61686/ZAYXJ84194">doi:10.61686/ZAYXJ84194</a>), September 2026 to October 2027.</p>
+  <ul class="foot-links"><li><a href="news.html">News</a></li><li><a href="open.html">Open resources and how to cite</a></li><li><a href="norms-links.html">Norm types and links</a></li><li><a href="https://github.com/MaastrichtU-BISS/bluelab">Code on GitHub</a></li></ul>
+</footer>
+<script src="sea.js?v=19" defer></script>
+<script src="art.js?v=19" defer></script>
+</body>
+</html>
